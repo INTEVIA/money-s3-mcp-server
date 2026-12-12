@@ -1,0 +1,62 @@
+# CI for money-s3-mcp-server — runs on every MR and on main.
+# Nothing here talks to a real Money S3: tests and the contract check use the
+# fake transport in scripts/fake-money.mjs and docs/schema.graphql.
+
+stages:
+  - check
+  - build
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+default:
+  image: node:22-alpine
+  interruptible: true
+
+.npm:
+  stage: check
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+  before_script:
+    - npm ci --cache .npm --prefer-offline --no-audit --no-fund
+
+typecheck:
+  extends: .npm
+  script:
+    - npm run typecheck
+
+lint:
+  extends: .npm
+  script:
+    - npm run lint
+
+test:
+  extends: .npm
+  script:
+    - npm test
+
+contract:
+  extends: .npm
+  script:
+    - npm run check:contract
+
+docker:
+  stage: build
+  image: docker:27-dind
+  services:
+    - name: docker:27-dind
+      alias: docker
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    # Build only (no push): proves the image still builds from a clean checkout.
+    - docker build --pull -t "money-s3-mcp-server:$CI_COMMIT_SHORT_SHA" .
