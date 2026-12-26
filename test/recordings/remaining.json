@@ -1,0 +1,3273 @@
+{
+ "scenario": "remaining",
+ "recordedAt": "2026-12-17",
+ "note": "Live recording from the Money S3 TEST agenda, anonymized by scripts/live/anonymize.mjs (structure kept, data replaced).",
+ "steps": [
+  {
+   "label": "stock before",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":0,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":100,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "\n  query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n    warehouseStocks(skip: 0, take: $take, where: $where) {\n      totalCount\n      items {\n        \n  id\n  articleId\n  description\n  shortCut\n  mainMeasureUnit\n  plu\n  catalogue\n  barCode\n  warehouseStockType\n  vatSpecialRegime\n  eetRegime\n  purchaseVatRate\n  salesVatRate\n  vatRateSpecialRegime\n  stockQuantity\n  reserved\n  ordered\n  isCheckMinimumQuantity\n  isCheckMaximumQuantity\n  minimumQuantity\n  maximumQuantity\n  purchasePrice\n  lastPurchasePrice\n  dateLastPurchase\n  dateLastSale\n  isPermanentSupllier\n  isFixedPurchasePrice\n  note\n  wwwDescription\n  purchaseMeasureUnit\n  salesMeasureUnit\n  definitionBasicSalePrice {\n    isWithVat\n    price\n  }\n  definitionSalePrices {\n    isWithVat\n    roundingSystem\n    roundingMode\n    salePricesMethod\n    priceCalculation\n    priceCalculationMode\n    priceLevel {\n      shortCut\n      name\n    }\n    currency {\n      code\n    }\n    salePrices {\n      sequence\n      limit\n      price\n      percentageCalculation\n    }\n  }\n  warehouse {\n    id\n    name\n    code\n    guid\n  }\n  article {\n    id\n    guid\n    description\n    shortcut\n    mainMeasureUnit\n  }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 0,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 100,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "purchase price",
+   "tool": "create_received_slip",
+   "args": {
+    "documentNumber": "WCHEVR6",
+    "dateOfIssue": "2026-12-17",
+    "description": "MCP rec příjem",
+    "items": [
+     {
+      "description": "MCP rec xuiýě",
+      "warehouseCode": "MCP",
+      "articleGuid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+      "unitPriceHc": 100,
+      "vatRate": 21,
+      "priceType": "WITHOUT_VAT",
+      "amount": 5,
+      "purchasePrice": 80
+     }
+    ]
+   },
+   "isError": false,
+   "text": "{\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"WARNING\",\"stateInfo\":\"17.12.2026 23:27:29 Import dat (Varování): podrobnosti – viz výstupní zpráva importu.\\r\\n17.12.2026 23:27:29 Výsledek importu byl odeslán na S3Api.\",\"moneyMessages\":[\"[87427] Na některých položkách dokladu je v zaúčtování skladového pohybu nastaven neplatný účet \\\"000000\\\".  Máte možnost zaúčtovat doklad s neplatným účtem (je nutné později tento účet v účetním deníku opravit) nebo uložit doklad bez zaúčtování. Způsob účtování dokladu je možné nastavit na kartě přístupových práv (vždy účtovat, <U>účtovat volitelně</U>, nikdy neúčtovat).\"],\"moneyReport\":[{\"action\":\"Add\",\"reference\":{\"CisloDokla\":\"WCHEVR6\"},\"status\":\"WarningError\",\"messages\":[\"[87427] Na některých položkách dokladu je v zaúčtování skladového pohybu nastaven neplatný účet \\\"000000\\\".  Máte možnost zaúčtovat doklad s neplatným účtem (je nutné později tento účet v účetním deníku opravit) nebo uložit doklad bez zaúčtování. Způsob účtování dokladu je možné nastavit na kartě přístupových práv (vždy účtovat, <U>účtovat volitelně</U>, nikdy neúčtovat).\"]}],\"guid\":\"687aa233-53d1-465a-aec8-8abb49ee13ea\"}",
+   "exchanges": [
+    {
+     "query": "\n  query ListYears {\n    years {\n      id\n      year\n      dateFrom\n      dateTo\n    }\n  }\n",
+     "variables": {},
+     "status": 200,
+     "response": {
+      "data": {
+       "years": [
+        {
+         "id": "228",
+         "year": 2025,
+         "dateFrom": "2025-01-01T00:00:00.000+01:00",
+         "dateTo": "2025-12-31T00:00:00.000+01:00"
+        },
+        {
+         "id": "250",
+         "year": 2026,
+         "dateFrom": "2026-01-01T00:00:00.000+01:00",
+         "dateTo": "2026-12-31T00:00:00.000+01:00"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "query": "\n  query CreateNumberCheck_receivedSlips($where: IInStoreDocumentFilterInput) {\n    receivedSlips(skip: 0, take: 5, where: $where) {\n      totalCount\n      items {\n        id year documentNumber\n      }\n    }\n  }\n",
+     "variables": {
+      "where": {
+       "documentNumber": {
+        "eq": "WCHEVR6"
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedSlips": {
+        "totalCount": 0,
+        "items": []
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ArticlePairingKeys($take: Int, $where: IArticleFilterInput) {\n    articles(skip: 0, take: $take, where: $where) {\n      totalCount\n      items { guid catalogue barCode plu }\n    }\n  }\n",
+     "variables": {
+      "take": 2,
+      "where": {
+       "guid": {
+        "in": [
+         "7d628e89-5e03-44b4-a2c6-81ffed7d82b8"
+        ]
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "articles": {
+        "totalCount": 1,
+        "items": [
+         {
+          "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "plu": "9161"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation CreateReceivedSlip($receivedSlip: InStoreDocumentInput!, $definitionXMLTransfer: DefinitionXMLTransferRefInput!) {\n  createReceivedSlip(\n    receivedSlip: $receivedSlip\n    definitionXMLTransfer: $definitionXMLTransfer\n  ) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "receivedSlip": {
+       "dateOfIssue": "2026-12-17",
+       "items": [
+        {
+         "description": "MCP rec xuiýě",
+         "amount": 5,
+         "unitPriceHc": 100,
+         "vatRate": 21,
+         "priceType": "WITHOUT_VAT",
+         "purchasePrice": 80,
+         "warehouse": {
+          "code": "MCP"
+         },
+         "article": {
+          "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "plu": "9161"
+         }
+        }
+       ],
+       "documentNumber": "WCHEVR6",
+       "description": "MCP rec příjem"
+      },
+      "definitionXMLTransfer": {
+       "shortCut": "_S",
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "createReceivedSlip": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportStatus($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      guid\n      state\n      stateInfo\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "687aa233-53d1-465a-aec8-8abb49ee13ea",
+        "state": "WARNING",
+        "stateInfo": "17.12.2026 23:27:29 Import dat (Varování): podrobnosti – viz výstupní zpráva importu.\r\n17.12.2026 23:27:29 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "\n  query ImportReport($importGuid: UUID!) {\n    importStatus(importGuid: $importGuid) {\n      ReportXmlString\n    }\n  }\n",
+     "variables": {
+      "importGuid": "687aa233-53d1-465a-aec8-8abb49ee13ea"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>WarningError</Status><SeznamPrijemka><Prijemka><Status>WarningError</Status><Action IdentifyResult=\"NewValue\" ImportMode=\"Append\" DeleteImport=\"0\">Add</Action><Reference><ID keyName=\"Číslo dokladu\"></ID><ID keyName=\"CisloDokla\">WCHEVR6</ID></Reference><ErrorInfo><ErrorTypeCoded>BusinessError</ErrorTypeCoded><ErrorTypeOther></ErrorTypeOther><ErrorCode>87427</ErrorCode><ErrorDescription>Na některých položkách dokladu je v zaúčtování skladového pohybu nastaven neplatný účet \"000000\".  Máte možnost zaúčtovat doklad s neplatným účtem (je nutné později tento účet v účetním deníku opravit) nebo uložit doklad bez zaúčtování. Způsob účtování dokladu je možné nastavit na kartě přístupových práv (vždy účtovat, &lt;U&gt;účtovat volitelně&lt;/U&gt;, nikdy neúčtovat).</ErrorDescription></ErrorInfo></Prijemka></SeznamPrijemka></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_received_slips",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "WCHEVR6"
+   },
+   "isError": false,
+   "text": "{\"items\":[{\"id\":1,\"year\":2026,\"documentNumber\":\"WCHEVR6\",\"description\":\"MCP rec příjem\",\"orderNumber\":\"\",\"dateOfIssue\":\"2026-12-17\",\"dateOfStockMovement\":\"2026-12-17\",\"note\":\"\",\"totalPurchasePrice\":551,\"totalWithVatHc\":806,\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"lastChangeDate\":\"2026-12-17\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\"}},\"numericalSerie\":null,\"currency\":null}],\"totalCount\":1,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "\n  query ListReceivedSlips($skip: Int, $take: Int, $where: IInStoreDocumentFilterInput, $order: [IInStoreDocumentSortInput!]) {\n    receivedSlips(skip: $skip, take: $take, where: $where, order: $order) {\n      totalCount\n      pageInfo { hasNextPage hasPreviousPage }\n      items {\n        \n  id\n  year\n  documentNumber\n  description\n  orderNumber\n  dateOfIssue\n  dateOfStockMovement\n  note\n  totalPurchasePrice\n  totalWithVatHc\n  variableSymbol\n  receivedDocumentNumber\n  lastChangeDate\n  partnerAddress {\n    company { id }\n    identificationNumber\n    businessAddress { name street municipality }\n  }\n  numericalSerie { prefix }\n  currency { code }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "WCHEVR6"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedSlips": {
+        "totalCount": 1,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": [
+         {
+          "id": 1,
+          "year": 2026,
+          "documentNumber": "WCHEVR6",
+          "description": "MCP rec příjem",
+          "orderNumber": "",
+          "dateOfIssue": "2026-12-17",
+          "dateOfStockMovement": "2026-12-17",
+          "note": "",
+          "totalPurchasePrice": 551,
+          "totalWithVatHc": 806,
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "lastChangeDate": "2026-12-17",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tool": "get_received_slip",
+   "args": {
+    "id": 1,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"guid\":\"f45bf4c3-a401-4b4e-a5b7-cd1d4739461a\",\"year\":2026,\"documentNumber\":\"WCHEVR6\",\"description\":\"MCP rec příjem\",\"orderNumber\":\"\",\"dateOfIssue\":\"2026-12-17\",\"dateOfStockMovement\":\"2026-12-17\",\"note\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"invoiceDocumentNumber\":\"\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"documentTitle\":\"\",\"documentType\":\"\",\"totalPurchasePrice\":551,\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"pairingSymbol\":\"\",\"barCode\":\"\",\"isLock\":false,\"lastChangeDate\":\"2026-12-17\",\"lastChangeTime\":\"23:27:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"numericalSerie\":null,\"currency\":null,\"transferWarehouse\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItems\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě\",\"stockItemType\":\"SIMPLY_INCOME\",\"amount\":5,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"weight\":0,\"note\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":0,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "\n  query GetReceivedSlip($take: Int, $where: IInStoreDocumentFilterInput) {\n    receivedSlips(skip: 0, take: $take, where: $where) {\n      totalCount\n      items {\n        \n  id\n  guid\n  year\n  documentNumber\n  description\n  orderNumber\n  dateOfIssue\n  dateOfStockMovement\n  note\n  phoneNumber\n  email\n  issuedUser\n  invoiceDocumentNumber\n  textBeforePrices\n  textBehindPrices\n  documentTitle\n  documentType\n  totalPurchasePrice\n  totalWithVatHc\n  totalWithVat\n  percentageDiscount\n  numericalSerieSequence\n  variableSymbol\n  receivedDocumentNumber\n  pairingSymbol\n  barCode\n  isLock\n  lastChangeDate\n  lastChangeTime\n  partnerAddress {\n    company { id }\n    identificationNumber\n    vatIdentificationNumber\n    businessAddress { name street municipality postalCode country }\n  }\n  deliveryAddress {\n    address { name street municipality postalCode country }\n  }\n  numericalSerie { prefix }\n  currency { code }\n  transferWarehouse { id name code }\n  centre { shortCut name }\n  jobOrder { shortCut name }\n  operation { shortCut name }\n  stockItems {\n    \n  sequence\n  description\n  stockItemType\n  amount\n  amountUnit\n  unitPriceHc\n  unitPrice\n  vatRate\n  priceType\n  discountPercentage\n  shortCut\n  catalogue\n  barCode\n  plu\n  weight\n  note\n  warrantyType\n  warranty\n  vatSpecialRegime\n  vatRateSpecialRegime\n  year\n  warehouse { id name code }\n  article { id guid description shortcut }\n  centre { shortCut name }\n  jobOrder { shortCut name }\n  operation { shortCut name }\n  priceLevel { shortCut name }\n\n  }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedSlips": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "guid": "f45bf4c3-a401-4b4e-a5b7-cd1d4739461a",
+          "year": 2026,
+          "documentNumber": "WCHEVR6",
+          "description": "MCP rec příjem",
+          "orderNumber": "",
+          "dateOfIssue": "2026-12-17",
+          "dateOfStockMovement": "2026-12-17",
+          "note": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "invoiceDocumentNumber": "",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "documentTitle": "",
+          "documentType": "",
+          "totalPurchasePrice": 551,
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "pairingSymbol": "",
+          "barCode": "",
+          "isLock": false,
+          "lastChangeDate": "2026-12-17",
+          "lastChangeTime": "23:27:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "transferWarehouse": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "stockItems": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě",
+            "stockItemType": "SIMPLY_INCOME",
+            "amount": 5,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "weight": 0,
+            "note": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 0,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock after receipt",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":5,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":80,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "\n  query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n    warehouseStocks(skip: 0, take: $take, where: $where) {\n      totalCount\n      items {\n        \n  id\n  articleId\n  description\n  shortCut\n  mainMeasureUnit\n  plu\n  catalogue\n  barCode\n  warehouseStockType\n  vatSpecialRegime\n  eetRegime\n  purchaseVatRate\n  salesVatRate\n  vatRateSpecialRegime\n  stockQuantity\n  reserved\n  ordered\n  isCheckMinimumQuantity\n  isCheckMaximumQuantity\n  minimumQuantity\n  maximumQuantity\n  purchasePrice\n  lastPurchasePrice\n  dateLastPurchase\n  dateLastSale\n  isPermanentSupllier\n  isFixedPurchasePrice\n  note\n  wwwDescription\n  purchaseMeasureUnit\n  salesMeasureUnit\n  definitionBasicSalePrice {\n    isWithVat\n    price\n  }\n  definitionSalePrices {\n    isWithVat\n    roundingSystem\n    roundingMode\n    salePricesMethod\n    priceCalculation\n    priceCalculationMode\n    priceLevel {\n      shortCut\n      name\n    }\n    currency {\n      code\n    }\n    salePrices {\n      sequence\n      limit\n      price\n      percentageCalculation\n    }\n  }\n  warehouse {\n    id\n    name\n    code\n    guid\n  }\n  article {\n    id\n    guid\n    description\n    shortcut\n    mainMeasureUnit\n  }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 5,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 80,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_invoices",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRFVS"
+   },
+   "isError": false,
+   "text": "{\"items\":[{\"id\":4696,\"guid\":\"1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23\",\"documentNumber\":\"MCPRFVS\",\"isDeleted\":false,\"description\":\"MCP rec FV sklad\",\"variableSymbol\":\"MCPRFVS\",\"invoiceType\":\"NORMAL\",\"isCreditNote\":false,\"cancel\":\"WITHOUT_CANCEL\",\"dateOfIssue\":\"2026-12-17\",\"dateOfMaturity\":\"2026-12-31\",\"dateOfPayment\":\"0001-01-01\",\"totalWithVatHc\":466.4,\"remainingAmountToPayHc\":466.4,\"isBilled\":false,\"year\":2026,\"partnerAddress\":{\"identificationNumber\":\"\",\"businessAddress\":{\"name\":\"\"}},\"currency\":null}],\"totalCount\":1,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "\n  query ListIssuedInvoices(\n    $skip: Int\n    $take: Int\n    $where: IIssuedInvoiceFilterInput\n    $order: [IIssuedInvoiceSortInput!]\n  ) {\n    issuedInvoices(skip: $skip, take: $take, where: $where, order: $order) {\n      totalCount\n      items {\n        id\n        guid\n        documentNumber\n        isDeleted\n        description\n        variableSymbol\n        invoiceType\n        isCreditNote\n        cancel\n        dateOfIssue\n        dateOfMaturity\n        dateOfPayment\n        totalWithVatHc\n        remainingAmountToPayHc\n        isBilled\n        year\n        partnerAddress {\n          identificationNumber\n          businessAddress {\n            name\n          }\n        }\n        currency {\n          code\n        }\n      }\n    }\n  }\n",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRFVS"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4696,
+          "guid": "1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23",
+          "documentNumber": "MCPRFVS",
+          "isDeleted": false,
+          "description": "MCP rec FV sklad",
+          "variableSymbol": "MCPRFVS",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-17",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "totalWithVatHc": 466.4,
+          "remainingAmountToPayHc": 466.4,
+          "isBilled": false,
+          "year": 2026,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": ""
+           }
+          },
+          "currency": null
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock item",
+   "tool": "get_issued_invoice",
+   "args": {
+    "id": 4696,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":4696,\"guid\":\"1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23\",\"documentNumber\":\"MCPRFVS\",\"registrationNumber\":\"\",\"description\":\"MCP rec FV sklad\",\"variableSymbol\":\"MCPRFVS\",\"specificSymbol\":\"\",\"pairingSymbol\":\"\",\"orderNumber\":\"\",\"invoiceType\":\"NORMAL\",\"isCreditNote\":false,\"cancel\":\"WITHOUT_CANCEL\",\"dateOfIssue\":\"2026-12-17\",\"dateOfTaxing\":\"2026-12-17\",\"dateOfMaturity\":\"2026-12-31\",\"dateOfPayment\":\"0001-01-01\",\"dateOfAccountingEvent\":\"2026-12-17\",\"dateOfVatApplication\":\"0001-01-01\",\"dateOfCreditNote\":\"0001-01-01\",\"dateOfStockMovement\":\"2026-12-17\",\"totalWithVatHc\":466.4,\"amountToPayHc\":466.4,\"remainingAmountToPayHc\":466.4,\"amountToPay\":0,\"remainingAmountToPay\":0,\"exchangeRate\":1,\"exchangeRateAmount\":1,\"isBilled\":false,\"isDeleted\":false,\"isLock\":false,\"isSimplifiedTaxReceipt\":false,\"isPriceCorrection\":false,\"isNotAccounting\":true,\"percentageDiscount\":0,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"paymentDocumentNumber\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"barCode\":\"\",\"documentType\":\"\",\"issuedUser\":\"esstdzbicobil\",\"year\":2026,\"lastChangeDate\":\"2026-12-17\",\"lastChangeTime\":\"23:27:00\",\"invoiceTextBeforePrices\":\"\",\"invoiceTextBehindPrices\":\"\",\"partnerAddress\":{\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"contactPersonName\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"billingAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"company\":null},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"currency\":null,\"numericalSerie\":null,\"accountAssignment\":{\"accountAssignmentAcc\":null,\"accountAssignmentTr\":null},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"vatClassification\":null,\"constantSymbol\":null,\"payOn\":{\"shortCut\":\"BAN\",\"description\":\"Tťějř bankovní účet\"},\"vatRateSummary\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":0,\"totalVat\":0}],\"vatRateSummaryHc\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":266,\"totalVat\":70.6}],\"items\":[{\"type\":\"STOCK\",\"description\":\"MCP rec xuiýě FV\",\"note\":\"fcidez vgpc mqtnbec\",\"catalogue\":\"UDAC92-2\",\"amountUnit\":\"ks\",\"amount\":2,\"vatRate\":21,\"unitPriceHc\":152,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"4923269244968\",\"shortCut\":\"UDAC92\",\"plu\":\"9161\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":{\"description\":\"MCP rec xuiýě FV\"}},{\"type\":\"NORMAL\",\"description\":\"MCP rec hnhčbm FV\",\"note\":\"\",\"catalogue\":\"\",\"amountUnit\":\"\",\"amount\":1,\"vatRate\":21,\"unitPriceHc\":50,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"\",\"shortCut\":\"\",\"plu\":\"\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":null}],\"payments\":[]}",
+   "exchanges": [
+    {
+     "query": "\n  query GetIssuedInvoice(\n    $take: Int\n    $where: IIssuedInvoiceFilterInput\n  ) {\n    issuedInvoices(skip: 0, take: $take, where: $where) {\n      totalCount\n      items {\n        id\n        guid\n        documentNumber\n        registrationNumber\n        description\n        variableSymbol\n        specificSymbol\n        pairingSymbol\n        orderNumber\n        invoiceType\n        isCreditNote\n        cancel\n        dateOfIssue\n        dateOfTaxing\n        dateOfMaturity\n        dateOfPayment\n        dateOfAccountingEvent\n        dateOfVatApplication\n        dateOfCreditNote\n        dateOfStockMovement\n        totalWithVatHc\n        amountToPayHc\n        remainingAmountToPayHc\n        amountToPay\n        remainingAmountToPay\n        exchangeRate\n        exchangeRateAmount\n        isBilled\n        isDeleted\n        isLock\n        isSimplifiedTaxReceipt\n        isPriceCorrection\n        isNotAccounting\n        percentageDiscount\n        paymentMethod\n        shippingMethod\n        paymentDocumentNumber\n        phoneNumber\n        email\n        barCode\n        documentType\n        issuedUser\n        year\n        lastChangeDate\n        lastChangeTime\n        invoiceTextBeforePrices\n        invoiceTextBehindPrices\n        partnerAddress {\n          identificationNumber\n          vatIdentificationNumber\n          vatIdentificationNumberSk\n          contactPersonName\n          businessAddress {\n            name\n            street\n            municipality\n            postalCode\n            country\n          }\n          billingAddress {\n            name\n            street\n            municipality\n            postalCode\n            country\n          }\n          company {\n            id\n            guid\n          }\n        }\n        deliveryAddress {\n          address {\n            name\n            street\n            municipality\n            postalCode\n            country\n          }\n        }\n        currency {\n          code\n          exchangeRateAmount\n          country\n        }\n        numericalSerie {\n          prefix\n          number\n          isNonSignificantZeros\n        }\n        accountAssignment {\n          accountAssignmentAcc {\n            shortCut\n            type\n          }\n          accountAssignmentTr {\n            shortCut\n            type\n          }\n        }\n        centre {\n          shortCut\n          name\n        }\n        jobOrder {\n          shortCut\n          name\n        }\n        operation {\n          shortCut\n          name\n        }\n        vatClassification {\n          shortCut\n          description\n        }\n        constantSymbol {\n          code\n          description\n        }\n        payOn {\n          shortCut\n          description\n        }\n        vatRateSummary {\n          vatRate\n          totalWithoutVat\n          totalVat\n        }\n        vatRateSummaryHc {\n          vatRate\n          totalWithoutVat\n          totalVat\n        }\n        items {\n          type\n          description\n          note\n          catalogue\n          amountUnit\n          amount\n          vatRate\n          unitPriceHc\n          unitPrice\n          priceType\n          discountPercentage\n          sequence\n          warrantyType\n          warranty\n          isDeposit\n          isTaxed\n          isInverse\n          barCode\n          shortCut\n          plu\n          weight\n          serialNumber\n          accountAssignment {\n            accountAssignmentAcc {\n              shortCut\n            }\n          }\n          vatClassification {\n            shortCut\n            description\n          }\n          centre {\n            shortCut\n          }\n          jobOrder {\n            shortCut\n          }\n          operation {\n            shortCut\n          }\n          stockItem {\n            description\n          }\n        }\n        payments {\n\n          paidDocumentId\n          paidDocumentType\n          paidDocumentYear\n          paymentDocumentId\n          paymentDocumentType\n          paymentDocumentYear\n          paymentMovement\n          paymentMethod\n          paymentDocumentAmountHc\n          paymentDocumentAmount\n          paidDocumentAmount\n          paidDocumentExchangeRate\n          paidDocumentExchangeRateAmount\n          paymentDocumentExchangeRate\n          paymentDocumentExchangeRateAmount\n          paidDocumentCurrency {\n            code\n          }\n          paymentDocumentCurrency {\n            code\n          }\n          revaluation\n          rateDifferenceType\n          rateDifferenceInternalDocumentId\n          nonMonetaryPayment {\n            code\n            description\n          }\n          note\n        }\n      }\n    }\n  }\n",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 4921
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "errors": [
+       {
+        "message": "Cannot access member 'vatIdentificationNumberSk' on path '/issuedInvoices/items[0]/partnerAddress'. Member is available only for 'Sk' legislation",
+        "extensions": {
+         "code": "LEGISLATION_RESTRICTED_ACCESS"
+        }
+       }
+      ],
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4696,
+          "guid": "1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23",
+          "documentNumber": "MCPRFVS",
+          "registrationNumber": "",
+          "description": "MCP rec FV sklad",
+          "variableSymbol": "MCPRFVS",
+          "specificSymbol": "",
+          "pairingSymbol": "",
+          "orderNumber": "",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-17",
+          "dateOfTaxing": "2026-12-17",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "dateOfAccountingEvent": "2026-12-17",
+          "dateOfVatApplication": "0001-01-01",
+          "dateOfCreditNote": "0001-01-01",
+          "dateOfStockMovement": "2026-12-17",
+          "totalWithVatHc": 466.4,
+          "amountToPayHc": 466.4,
+          "remainingAmountToPayHc": 466.4,
+          "amountToPay": 0,
+          "remainingAmountToPay": 0,
+          "exchangeRate": 1,
+          "exchangeRateAmount": 1,
+          "isBilled": false,
+          "isDeleted": false,
+          "isLock": false,
+          "isSimplifiedTaxReceipt": false,
+          "isPriceCorrection": false,
+          "isNotAccounting": true,
+          "percentageDiscount": 0,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "paymentDocumentNumber": "",
+          "phoneNumber": "",
+          "email": "",
+          "barCode": "",
+          "documentType": "",
+          "issuedUser": "esstdzbicobil",
+          "year": 2026,
+          "lastChangeDate": "2026-12-17",
+          "lastChangeTime": "23:27:00",
+          "invoiceTextBeforePrices": "",
+          "invoiceTextBehindPrices": "",
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "vatIdentificationNumberSk": null,
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "currency": null,
+          "numericalSerie": null,
+          "accountAssignment": {
+           "accountAssignmentAcc": null,
+           "accountAssignmentTr": null
+          },
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "vatClassification": null,
+          "constantSymbol": null,
+          "payOn": {
+           "shortCut": "BAN",
+           "description": "Tťějř bankovní účet"
+          },
+          "vatRateSummary": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           }
+          ],
+          "vatRateSummaryHc": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 266,
+            "totalVat": 70.6
+           }
+          ],
+          "items": [
+           {
+            "type": "STOCK",
+            "description": "MCP rec xuiýě FV",
+            "note": "fcidez vgpc mqtnbec",
+            "catalogue": "UDAC92-2",
+            "amountUnit": "ks",
+            "amount": 2,
+            "vatRate": 21,
+            "unitPriceHc": 152,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "4923269244968",
+            "shortCut": "UDAC92",
+            "plu": "9161",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": {
+             "description": "MCP rec xuiýě FV"
+            }
+           },
+           {
+            "type": "NORMAL",
+            "description": "MCP rec hnhčbm FV",
+            "note": "",
+            "catalogue": "",
+            "amountUnit": "",
+            "amount": 1,
+            "vatRate": 21,
+            "unitPriceHc": 50,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "",
+            "shortCut": "",
+            "plu": "",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": null
+           }
+          ],
+          "payments": []
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "query GetIssuedInvoice($take: Int, $where: IIssuedInvoiceFilterInput) {\n  issuedInvoices(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      registrationNumber\n      description\n      variableSymbol\n      specificSymbol\n      pairingSymbol\n      orderNumber\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfTaxing\n      dateOfMaturity\n      dateOfPayment\n      dateOfAccountingEvent\n      dateOfVatApplication\n      dateOfCreditNote\n      dateOfStockMovement\n      totalWithVatHc\n      amountToPayHc\n      remainingAmountToPayHc\n      amountToPay\n      remainingAmountToPay\n      exchangeRate\n      exchangeRateAmount\n      isBilled\n      isDeleted\n      isLock\n      isSimplifiedTaxReceipt\n      isPriceCorrection\n      isNotAccounting\n      percentageDiscount\n      paymentMethod\n      shippingMethod\n      paymentDocumentNumber\n      phoneNumber\n      email\n      barCode\n      documentType\n      issuedUser\n      year\n      lastChangeDate\n      lastChangeTime\n      invoiceTextBeforePrices\n      invoiceTextBehindPrices\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          id\n          guid\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      currency {\n        code\n        exchangeRateAmount\n        country\n      }\n      numericalSerie {\n        prefix\n        number\n        isNonSignificantZeros\n      }\n      accountAssignment {\n        accountAssignmentAcc {\n          shortCut\n          type\n        }\n        accountAssignmentTr {\n          shortCut\n          type\n        }\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      vatClassification {\n        shortCut\n        description\n      }\n      constantSymbol {\n        code\n        description\n      }\n      payOn {\n        shortCut\n        description\n      }\n      vatRateSummary {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      vatRateSummaryHc {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      items {\n        type\n        description\n        note\n        catalogue\n        amountUnit\n        amount\n        vatRate\n        unitPriceHc\n        unitPrice\n        priceType\n        discountPercentage\n        sequence\n        warrantyType\n        warranty\n        isDeposit\n        isTaxed\n        isInverse\n        barCode\n        shortCut\n        plu\n        weight\n        serialNumber\n        accountAssignment {\n          accountAssignmentAcc {\n            shortCut\n          }\n        }\n        vatClassification {\n          shortCut\n          description\n        }\n        centre {\n          shortCut\n        }\n        jobOrder {\n          shortCut\n        }\n        operation {\n          shortCut\n        }\n        stockItem {\n          description\n        }\n      }\n      payments {\n        paidDocumentId\n        paidDocumentType\n        paidDocumentYear\n        paymentDocumentId\n        paymentDocumentType\n        paymentDocumentYear\n        paymentMovement\n        paymentMethod\n        paymentDocumentAmountHc\n        paymentDocumentAmount\n        paidDocumentAmount\n        paidDocumentExchangeRate\n        paidDocumentExchangeRateAmount\n        paymentDocumentExchangeRate\n        paymentDocumentExchangeRateAmount\n        paidDocumentCurrency {\n          code\n        }\n        paymentDocumentCurrency {\n          code\n        }\n        revaluation\n        rateDifferenceType\n        rateDifferenceInternalDocumentId\n        nonMonetaryPayment {\n          code\n          description\n        }\n        note\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 4921
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4696,
+          "guid": "1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23",
+          "documentNumber": "MCPRFVS",
+          "registrationNumber": "",
+          "description": "MCP rec FV sklad",
+          "variableSymbol": "MCPRFVS",
+          "specificSymbol": "",
+          "pairingSymbol": "",
+          "orderNumber": "",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-17",
+          "dateOfTaxing": "2026-12-17",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "dateOfAccountingEvent": "2026-12-17",
+          "dateOfVatApplication": "0001-01-01",
+          "dateOfCreditNote": "0001-01-01",
+          "dateOfStockMovement": "2026-12-17",
+          "totalWithVatHc": 466.4,
+          "amountToPayHc": 466.4,
+          "remainingAmountToPayHc": 466.4,
+          "amountToPay": 0,
+          "remainingAmountToPay": 0,
+          "exchangeRate": 1,
+          "exchangeRateAmount": 1,
+          "isBilled": false,
+          "isDeleted": false,
+          "isLock": false,
+          "isSimplifiedTaxReceipt": false,
+          "isPriceCorrection": false,
+          "isNotAccounting": true,
+          "percentageDiscount": 0,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "paymentDocumentNumber": "",
+          "phoneNumber": "",
+          "email": "",
+          "barCode": "",
+          "documentType": "",
+          "issuedUser": "esstdzbicobil",
+          "year": 2026,
+          "lastChangeDate": "2026-12-17",
+          "lastChangeTime": "23:27:00",
+          "invoiceTextBeforePrices": "",
+          "invoiceTextBehindPrices": "",
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "currency": null,
+          "numericalSerie": null,
+          "accountAssignment": {
+           "accountAssignmentAcc": null,
+           "accountAssignmentTr": null
+          },
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "vatClassification": null,
+          "constantSymbol": null,
+          "payOn": {
+           "shortCut": "BAN",
+           "description": "Tťějř bankovní účet"
+          },
+          "vatRateSummary": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           }
+          ],
+          "vatRateSummaryHc": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 266,
+            "totalVat": 70.6
+           }
+          ],
+          "items": [
+           {
+            "type": "STOCK",
+            "description": "MCP rec xuiýě FV",
+            "note": "fcidez vgpc mqtnbec",
+            "catalogue": "UDAC92-2",
+            "amountUnit": "ks",
+            "amount": 2,
+            "vatRate": 21,
+            "unitPriceHc": 152,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "4923269244968",
+            "shortCut": "UDAC92",
+            "plu": "9161",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": {
+             "description": "MCP rec xuiýě FV"
+            }
+           },
+           {
+            "type": "NORMAL",
+            "description": "MCP rec hnhčbm FV",
+            "note": "",
+            "catalogue": "",
+            "amountUnit": "",
+            "amount": 1,
+            "vatRate": 21,
+            "unitPriceHc": 50,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "",
+            "shortCut": "",
+            "plu": "",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": null
+           }
+          ],
+          "payments": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock after FV",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":3,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":80,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n  warehouseStocks(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      articleId\n      description\n      shortCut\n      mainMeasureUnit\n      plu\n      catalogue\n      barCode\n      warehouseStockType\n      vatSpecialRegime\n      eetRegime\n      purchaseVatRate\n      salesVatRate\n      vatRateSpecialRegime\n      stockQuantity\n      reserved\n      ordered\n      isCheckMinimumQuantity\n      isCheckMaximumQuantity\n      minimumQuantity\n      maximumQuantity\n      purchasePrice\n      lastPurchasePrice\n      dateLastPurchase\n      dateLastSale\n      isPermanentSupllier\n      isFixedPurchasePrice\n      note\n      wwwDescription\n      purchaseMeasureUnit\n      salesMeasureUnit\n      definitionBasicSalePrice {\n        isWithVat\n        price\n      }\n      definitionSalePrices {\n        isWithVat\n        roundingSystem\n        roundingMode\n        salePricesMethod\n        priceCalculation\n        priceCalculationMode\n        priceLevel {\n          shortCut\n          name\n        }\n        currency {\n          code\n        }\n        salePrices {\n          sequence\n          limit\n          price\n          percentageCalculation\n        }\n      }\n      warehouse {\n        id\n        name\n        code\n        guid\n      }\n      article {\n        id\n        guid\n        description\n        shortcut\n        mainMeasureUnit\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 3,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 80,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "header update (guard)",
+   "tool": "update_issued_invoice",
+   "args": {
+    "documentNumber": "MCPRFVS",
+    "year": 2026,
+    "description": "MCP rec FV sklad 2"
+   },
+   "isError": true,
+   "text": "MCP error -32602: Input validation error: Invalid arguments for tool update_issued_invoice: Required at guid",
+   "exchanges": []
+  },
+  {
+   "label": "after raw header update",
+   "tool": "get_issued_invoice",
+   "args": {
+    "id": 4696,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":4696,\"guid\":\"1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23\",\"documentNumber\":\"MCPRFVS\",\"registrationNumber\":\"\",\"description\":\"MCP rec FV sklad raw\",\"variableSymbol\":\"MCPRFVS\",\"specificSymbol\":\"\",\"pairingSymbol\":\"\",\"orderNumber\":\"\",\"invoiceType\":\"NORMAL\",\"isCreditNote\":false,\"cancel\":\"WITHOUT_CANCEL\",\"dateOfIssue\":\"2026-12-17\",\"dateOfTaxing\":\"2026-12-17\",\"dateOfMaturity\":\"2026-12-31\",\"dateOfPayment\":\"0001-01-01\",\"dateOfAccountingEvent\":\"2026-12-17\",\"dateOfVatApplication\":\"0001-01-01\",\"dateOfCreditNote\":\"0001-01-01\",\"dateOfStockMovement\":\"2026-12-17\",\"totalWithVatHc\":466.4,\"amountToPayHc\":466.4,\"remainingAmountToPayHc\":466.4,\"amountToPay\":0,\"remainingAmountToPay\":0,\"exchangeRate\":1,\"exchangeRateAmount\":1,\"isBilled\":false,\"isDeleted\":false,\"isLock\":false,\"isSimplifiedTaxReceipt\":false,\"isPriceCorrection\":false,\"isNotAccounting\":true,\"percentageDiscount\":0,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"paymentDocumentNumber\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"barCode\":\"\",\"documentType\":\"\",\"issuedUser\":\"esstdzbicobil\",\"year\":2026,\"lastChangeDate\":\"2026-12-17\",\"lastChangeTime\":\"23:28:00\",\"invoiceTextBeforePrices\":\"\",\"invoiceTextBehindPrices\":\"\",\"partnerAddress\":{\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"contactPersonName\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"billingAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"company\":null},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"currency\":null,\"numericalSerie\":null,\"accountAssignment\":{\"accountAssignmentAcc\":null,\"accountAssignmentTr\":null},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"vatClassification\":null,\"constantSymbol\":null,\"payOn\":{\"shortCut\":\"BAN\",\"description\":\"Tťějř bankovní účet\"},\"vatRateSummary\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":0,\"totalVat\":0}],\"vatRateSummaryHc\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":266,\"totalVat\":70.6}],\"items\":[{\"type\":\"STOCK\",\"description\":\"MCP rec xuiýě FV\",\"note\":\"fcidez vgpc mqtnbec\",\"catalogue\":\"UDAC92-2\",\"amountUnit\":\"ks\",\"amount\":2,\"vatRate\":21,\"unitPriceHc\":152,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"4923269244968\",\"shortCut\":\"UDAC92\",\"plu\":\"9161\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":{\"description\":\"MCP rec xuiýě FV\"}},{\"type\":\"NORMAL\",\"description\":\"MCP rec hnhčbm FV\",\"note\":\"\",\"catalogue\":\"\",\"amountUnit\":\"\",\"amount\":1,\"vatRate\":21,\"unitPriceHc\":50,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"\",\"shortCut\":\"\",\"plu\":\"\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":null}],\"payments\":[]}",
+   "exchanges": [
+    {
+     "query": "query GetIssuedInvoice($take: Int, $where: IIssuedInvoiceFilterInput) {\n  issuedInvoices(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      registrationNumber\n      description\n      variableSymbol\n      specificSymbol\n      pairingSymbol\n      orderNumber\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfTaxing\n      dateOfMaturity\n      dateOfPayment\n      dateOfAccountingEvent\n      dateOfVatApplication\n      dateOfCreditNote\n      dateOfStockMovement\n      totalWithVatHc\n      amountToPayHc\n      remainingAmountToPayHc\n      amountToPay\n      remainingAmountToPay\n      exchangeRate\n      exchangeRateAmount\n      isBilled\n      isDeleted\n      isLock\n      isSimplifiedTaxReceipt\n      isPriceCorrection\n      isNotAccounting\n      percentageDiscount\n      paymentMethod\n      shippingMethod\n      paymentDocumentNumber\n      phoneNumber\n      email\n      barCode\n      documentType\n      issuedUser\n      year\n      lastChangeDate\n      lastChangeTime\n      invoiceTextBeforePrices\n      invoiceTextBehindPrices\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          id\n          guid\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      currency {\n        code\n        exchangeRateAmount\n        country\n      }\n      numericalSerie {\n        prefix\n        number\n        isNonSignificantZeros\n      }\n      accountAssignment {\n        accountAssignmentAcc {\n          shortCut\n          type\n        }\n        accountAssignmentTr {\n          shortCut\n          type\n        }\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      vatClassification {\n        shortCut\n        description\n      }\n      constantSymbol {\n        code\n        description\n      }\n      payOn {\n        shortCut\n        description\n      }\n      vatRateSummary {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      vatRateSummaryHc {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      items {\n        type\n        description\n        note\n        catalogue\n        amountUnit\n        amount\n        vatRate\n        unitPriceHc\n        unitPrice\n        priceType\n        discountPercentage\n        sequence\n        warrantyType\n        warranty\n        isDeposit\n        isTaxed\n        isInverse\n        barCode\n        shortCut\n        plu\n        weight\n        serialNumber\n        accountAssignment {\n          accountAssignmentAcc {\n            shortCut\n          }\n        }\n        vatClassification {\n          shortCut\n          description\n        }\n        centre {\n          shortCut\n        }\n        jobOrder {\n          shortCut\n        }\n        operation {\n          shortCut\n        }\n        stockItem {\n          description\n        }\n      }\n      payments {\n        paidDocumentId\n        paidDocumentType\n        paidDocumentYear\n        paymentDocumentId\n        paymentDocumentType\n        paymentDocumentYear\n        paymentMovement\n        paymentMethod\n        paymentDocumentAmountHc\n        paymentDocumentAmount\n        paidDocumentAmount\n        paidDocumentExchangeRate\n        paidDocumentExchangeRateAmount\n        paymentDocumentExchangeRate\n        paymentDocumentExchangeRateAmount\n        paidDocumentCurrency {\n          code\n        }\n        paymentDocumentCurrency {\n          code\n        }\n        revaluation\n        rateDifferenceType\n        rateDifferenceInternalDocumentId\n        nonMonetaryPayment {\n          code\n          description\n        }\n        note\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 4921
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4696,
+          "guid": "1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23",
+          "documentNumber": "MCPRFVS",
+          "registrationNumber": "",
+          "description": "MCP rec FV sklad raw",
+          "variableSymbol": "MCPRFVS",
+          "specificSymbol": "",
+          "pairingSymbol": "",
+          "orderNumber": "",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-17",
+          "dateOfTaxing": "2026-12-17",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "dateOfAccountingEvent": "2026-12-17",
+          "dateOfVatApplication": "0001-01-01",
+          "dateOfCreditNote": "0001-01-01",
+          "dateOfStockMovement": "2026-12-17",
+          "totalWithVatHc": 466.4,
+          "amountToPayHc": 466.4,
+          "remainingAmountToPayHc": 466.4,
+          "amountToPay": 0,
+          "remainingAmountToPay": 0,
+          "exchangeRate": 1,
+          "exchangeRateAmount": 1,
+          "isBilled": false,
+          "isDeleted": false,
+          "isLock": false,
+          "isSimplifiedTaxReceipt": false,
+          "isPriceCorrection": false,
+          "isNotAccounting": true,
+          "percentageDiscount": 0,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "paymentDocumentNumber": "",
+          "phoneNumber": "",
+          "email": "",
+          "barCode": "",
+          "documentType": "",
+          "issuedUser": "esstdzbicobil",
+          "year": 2026,
+          "lastChangeDate": "2026-12-17",
+          "lastChangeTime": "23:28:00",
+          "invoiceTextBeforePrices": "",
+          "invoiceTextBehindPrices": "",
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "currency": null,
+          "numericalSerie": null,
+          "accountAssignment": {
+           "accountAssignmentAcc": null,
+           "accountAssignmentTr": null
+          },
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "vatClassification": null,
+          "constantSymbol": null,
+          "payOn": {
+           "shortCut": "BAN",
+           "description": "Tťějř bankovní účet"
+          },
+          "vatRateSummary": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           }
+          ],
+          "vatRateSummaryHc": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 266,
+            "totalVat": 70.6
+           }
+          ],
+          "items": [
+           {
+            "type": "STOCK",
+            "description": "MCP rec xuiýě FV",
+            "note": "fcidez vgpc mqtnbec",
+            "catalogue": "UDAC92-2",
+            "amountUnit": "ks",
+            "amount": 2,
+            "vatRate": 21,
+            "unitPriceHc": 152,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "4923269244968",
+            "shortCut": "UDAC92",
+            "plu": "9161",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": {
+             "description": "MCP rec xuiýě FV"
+            }
+           },
+           {
+            "type": "NORMAL",
+            "description": "MCP rec hnhčbm FV",
+            "note": "",
+            "catalogue": "",
+            "amountUnit": "",
+            "amount": 1,
+            "vatRate": 21,
+            "unitPriceHc": 50,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "",
+            "shortCut": "",
+            "plu": "",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": null
+           }
+          ],
+          "payments": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock after raw header update",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":3,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":80,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n  warehouseStocks(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      articleId\n      description\n      shortCut\n      mainMeasureUnit\n      plu\n      catalogue\n      barCode\n      warehouseStockType\n      vatSpecialRegime\n      eetRegime\n      purchaseVatRate\n      salesVatRate\n      vatRateSpecialRegime\n      stockQuantity\n      reserved\n      ordered\n      isCheckMinimumQuantity\n      isCheckMaximumQuantity\n      minimumQuantity\n      maximumQuantity\n      purchasePrice\n      lastPurchasePrice\n      dateLastPurchase\n      dateLastSale\n      isPermanentSupllier\n      isFixedPurchasePrice\n      note\n      wwwDescription\n      purchaseMeasureUnit\n      salesMeasureUnit\n      definitionBasicSalePrice {\n        isWithVat\n        price\n      }\n      definitionSalePrices {\n        isWithVat\n        roundingSystem\n        roundingMode\n        salePricesMethod\n        priceCalculation\n        priceCalculationMode\n        priceLevel {\n          shortCut\n          name\n        }\n        currency {\n          code\n        }\n        salePrices {\n          sequence\n          limit\n          price\n          percentageCalculation\n        }\n      }\n      warehouse {\n        id\n        name\n        code\n        guid\n      }\n      article {\n        id\n        guid\n        description\n        shortcut\n        mainMeasureUnit\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 3,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 80,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "after resend",
+   "tool": "get_issued_invoice",
+   "args": {
+    "id": 4696,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":4696,\"guid\":\"1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23\",\"documentNumber\":\"MCPRFVS\",\"registrationNumber\":\"\",\"description\":\"MCP rec FV sklad resend\",\"variableSymbol\":\"MCPRFVS\",\"specificSymbol\":\"\",\"pairingSymbol\":\"\",\"orderNumber\":\"\",\"invoiceType\":\"NORMAL\",\"isCreditNote\":false,\"cancel\":\"WITHOUT_CANCEL\",\"dateOfIssue\":\"2026-12-17\",\"dateOfTaxing\":\"2026-12-17\",\"dateOfMaturity\":\"2026-12-31\",\"dateOfPayment\":\"0001-01-01\",\"dateOfAccountingEvent\":\"2026-12-17\",\"dateOfVatApplication\":\"0001-01-01\",\"dateOfCreditNote\":\"0001-01-01\",\"dateOfStockMovement\":\"2026-12-17\",\"totalWithVatHc\":466.4,\"amountToPayHc\":466.4,\"remainingAmountToPayHc\":466.4,\"amountToPay\":0,\"remainingAmountToPay\":0,\"exchangeRate\":1,\"exchangeRateAmount\":1,\"isBilled\":false,\"isDeleted\":false,\"isLock\":false,\"isSimplifiedTaxReceipt\":false,\"isPriceCorrection\":false,\"isNotAccounting\":true,\"percentageDiscount\":0,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"paymentDocumentNumber\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"barCode\":\"\",\"documentType\":\"\",\"issuedUser\":\"esstdzbicobil\",\"year\":2026,\"lastChangeDate\":\"2026-12-17\",\"lastChangeTime\":\"23:28:00\",\"invoiceTextBeforePrices\":\"\",\"invoiceTextBehindPrices\":\"\",\"partnerAddress\":{\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"contactPersonName\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"billingAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"company\":null},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"currency\":null,\"numericalSerie\":null,\"accountAssignment\":{\"accountAssignmentAcc\":null,\"accountAssignmentTr\":null},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"vatClassification\":null,\"constantSymbol\":null,\"payOn\":{\"shortCut\":\"BAN\",\"description\":\"Tťějř bankovní účet\"},\"vatRateSummary\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":0,\"totalVat\":0}],\"vatRateSummaryHc\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":266,\"totalVat\":70.6}],\"items\":[{\"type\":\"STOCK\",\"description\":\"MCP rec xuiýě FV\",\"note\":\"fcidez vgpc mqtnbec\",\"catalogue\":\"UDAC92-2\",\"amountUnit\":\"ks\",\"amount\":2,\"vatRate\":21,\"unitPriceHc\":152,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"4923269244968\",\"shortCut\":\"UDAC92\",\"plu\":\"9161\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":{\"description\":\"MCP rec xuiýě FV\"}},{\"type\":\"NORMAL\",\"description\":\"MCP rec hnhčbm FV\",\"note\":\"\",\"catalogue\":\"\",\"amountUnit\":\"\",\"amount\":1,\"vatRate\":21,\"unitPriceHc\":50,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"\",\"shortCut\":\"\",\"plu\":\"\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":null}],\"payments\":[]}",
+   "exchanges": [
+    {
+     "query": "query GetIssuedInvoice($take: Int, $where: IIssuedInvoiceFilterInput) {\n  issuedInvoices(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      registrationNumber\n      description\n      variableSymbol\n      specificSymbol\n      pairingSymbol\n      orderNumber\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfTaxing\n      dateOfMaturity\n      dateOfPayment\n      dateOfAccountingEvent\n      dateOfVatApplication\n      dateOfCreditNote\n      dateOfStockMovement\n      totalWithVatHc\n      amountToPayHc\n      remainingAmountToPayHc\n      amountToPay\n      remainingAmountToPay\n      exchangeRate\n      exchangeRateAmount\n      isBilled\n      isDeleted\n      isLock\n      isSimplifiedTaxReceipt\n      isPriceCorrection\n      isNotAccounting\n      percentageDiscount\n      paymentMethod\n      shippingMethod\n      paymentDocumentNumber\n      phoneNumber\n      email\n      barCode\n      documentType\n      issuedUser\n      year\n      lastChangeDate\n      lastChangeTime\n      invoiceTextBeforePrices\n      invoiceTextBehindPrices\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          id\n          guid\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      currency {\n        code\n        exchangeRateAmount\n        country\n      }\n      numericalSerie {\n        prefix\n        number\n        isNonSignificantZeros\n      }\n      accountAssignment {\n        accountAssignmentAcc {\n          shortCut\n          type\n        }\n        accountAssignmentTr {\n          shortCut\n          type\n        }\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      vatClassification {\n        shortCut\n        description\n      }\n      constantSymbol {\n        code\n        description\n      }\n      payOn {\n        shortCut\n        description\n      }\n      vatRateSummary {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      vatRateSummaryHc {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      items {\n        type\n        description\n        note\n        catalogue\n        amountUnit\n        amount\n        vatRate\n        unitPriceHc\n        unitPrice\n        priceType\n        discountPercentage\n        sequence\n        warrantyType\n        warranty\n        isDeposit\n        isTaxed\n        isInverse\n        barCode\n        shortCut\n        plu\n        weight\n        serialNumber\n        accountAssignment {\n          accountAssignmentAcc {\n            shortCut\n          }\n        }\n        vatClassification {\n          shortCut\n          description\n        }\n        centre {\n          shortCut\n        }\n        jobOrder {\n          shortCut\n        }\n        operation {\n          shortCut\n        }\n        stockItem {\n          description\n        }\n      }\n      payments {\n        paidDocumentId\n        paidDocumentType\n        paidDocumentYear\n        paymentDocumentId\n        paymentDocumentType\n        paymentDocumentYear\n        paymentMovement\n        paymentMethod\n        paymentDocumentAmountHc\n        paymentDocumentAmount\n        paidDocumentAmount\n        paidDocumentExchangeRate\n        paidDocumentExchangeRateAmount\n        paymentDocumentExchangeRate\n        paymentDocumentExchangeRateAmount\n        paidDocumentCurrency {\n          code\n        }\n        paymentDocumentCurrency {\n          code\n        }\n        revaluation\n        rateDifferenceType\n        rateDifferenceInternalDocumentId\n        nonMonetaryPayment {\n          code\n          description\n        }\n        note\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 4921
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4696,
+          "guid": "1fb5de83-5fe6-4a6e-a074-d8cc8d68aa23",
+          "documentNumber": "MCPRFVS",
+          "registrationNumber": "",
+          "description": "MCP rec FV sklad resend",
+          "variableSymbol": "MCPRFVS",
+          "specificSymbol": "",
+          "pairingSymbol": "",
+          "orderNumber": "",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-17",
+          "dateOfTaxing": "2026-12-17",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "dateOfAccountingEvent": "2026-12-17",
+          "dateOfVatApplication": "0001-01-01",
+          "dateOfCreditNote": "0001-01-01",
+          "dateOfStockMovement": "2026-12-17",
+          "totalWithVatHc": 466.4,
+          "amountToPayHc": 466.4,
+          "remainingAmountToPayHc": 466.4,
+          "amountToPay": 0,
+          "remainingAmountToPay": 0,
+          "exchangeRate": 1,
+          "exchangeRateAmount": 1,
+          "isBilled": false,
+          "isDeleted": false,
+          "isLock": false,
+          "isSimplifiedTaxReceipt": false,
+          "isPriceCorrection": false,
+          "isNotAccounting": true,
+          "percentageDiscount": 0,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "paymentDocumentNumber": "",
+          "phoneNumber": "",
+          "email": "",
+          "barCode": "",
+          "documentType": "",
+          "issuedUser": "esstdzbicobil",
+          "year": 2026,
+          "lastChangeDate": "2026-12-17",
+          "lastChangeTime": "23:28:00",
+          "invoiceTextBeforePrices": "",
+          "invoiceTextBehindPrices": "",
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "currency": null,
+          "numericalSerie": null,
+          "accountAssignment": {
+           "accountAssignmentAcc": null,
+           "accountAssignmentTr": null
+          },
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "vatClassification": null,
+          "constantSymbol": null,
+          "payOn": {
+           "shortCut": "BAN",
+           "description": "Tťějř bankovní účet"
+          },
+          "vatRateSummary": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           }
+          ],
+          "vatRateSummaryHc": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 266,
+            "totalVat": 70.6
+           }
+          ],
+          "items": [
+           {
+            "type": "STOCK",
+            "description": "MCP rec xuiýě FV",
+            "note": "fcidez vgpc mqtnbec",
+            "catalogue": "UDAC92-2",
+            "amountUnit": "ks",
+            "amount": 2,
+            "vatRate": 21,
+            "unitPriceHc": 152,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "4923269244968",
+            "shortCut": "UDAC92",
+            "plu": "9161",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": {
+             "description": "MCP rec xuiýě FV"
+            }
+           },
+           {
+            "type": "NORMAL",
+            "description": "MCP rec hnhčbm FV",
+            "note": "",
+            "catalogue": "",
+            "amountUnit": "",
+            "amount": 1,
+            "vatRate": 21,
+            "unitPriceHc": 50,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "",
+            "shortCut": "",
+            "plu": "",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": null
+           }
+          ],
+          "payments": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock after resend",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":3,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":80,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n  warehouseStocks(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      articleId\n      description\n      shortCut\n      mainMeasureUnit\n      plu\n      catalogue\n      barCode\n      warehouseStockType\n      vatSpecialRegime\n      eetRegime\n      purchaseVatRate\n      salesVatRate\n      vatRateSpecialRegime\n      stockQuantity\n      reserved\n      ordered\n      isCheckMinimumQuantity\n      isCheckMaximumQuantity\n      minimumQuantity\n      maximumQuantity\n      purchasePrice\n      lastPurchasePrice\n      dateLastPurchase\n      dateLastSale\n      isPermanentSupllier\n      isFixedPurchasePrice\n      note\n      wwwDescription\n      purchaseMeasureUnit\n      salesMeasureUnit\n      definitionBasicSalePrice {\n        isWithVat\n        price\n      }\n      definitionSalePrices {\n        isWithVat\n        roundingSystem\n        roundingMode\n        salePricesMethod\n        priceCalculation\n        priceCalculationMode\n        priceLevel {\n          shortCut\n          name\n        }\n        currency {\n          code\n        }\n        salePrices {\n          sequence\n          limit\n          price\n          percentageCalculation\n        }\n      }\n      warehouse {\n        id\n        name\n        code\n        guid\n      }\n      article {\n        id\n        guid\n        description\n        shortcut\n        mainMeasureUnit\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 3,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 80,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "cleanup",
+   "tool": "delete_issued_invoice",
+   "args": {
+    "id": 4696,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"deleted\":{\"id\":4696,\"year\":2026,\"documentNumber\":\"MCPRFVS\",\"description\":\"MCP rec FV sklad resend\"},\"message\":\"Smazáno – Vydaná faktura z účetního roku 2026: MCPRFVS – MCP rec FV sklad resend\",\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"OK\",\"stateInfo\":\"17.12.2026 23:28:56 Import dat (OK)\\r\\n17.12.2026 23:28:56 Výsledek importu byl odeslán na S3Api.\",\"moneyReport\":[{\"action\":\"Delete\",\"reference\":{\"ID\":\"4751\"},\"status\":\"Ok\"}],\"guid\":\"f645ec75-f1c8-4d50-ade4-2958bd590473\"}",
+   "exchanges": [
+    {
+     "query": "query LookupDelete_issuedInvoices($skip: Int, $take: Int, $where: IIssuedInvoiceFilterInput, $order: [IIssuedInvoiceSortInput!]) {\n  issuedInvoices(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      description\n      isDeleted\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 50,
+      "where": {
+       "id": {
+        "eq": 4921
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "year": "ASC"
+       },
+       {
+        "id": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4696,
+          "year": 2026,
+          "documentNumber": "MCPRFVS",
+          "description": "MCP rec FV sklad resend",
+          "isDeleted": false
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation DeleteIssuedInvoice($issuedInvoice: DeleteIssuedInvoice!) {\n  deleteIssuedInvoice(issuedInvoice: $issuedInvoice) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "issuedInvoice": {
+       "id": 4696,
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "deleteIssuedInvoice": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "f645ec75-f1c8-4d50-ade4-2958bd590473",
+        "state": "OK",
+        "stateInfo": "17.12.2026 23:28:56 Import dat (OK)\r\n17.12.2026 23:28:56 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "f645ec75-f1c8-4d50-ade4-2958bd590473"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>Ok</Status><SeznamFaktVyd><FaktVyd><Status>Ok</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"1\">Delete</Action><Reference><ID keyName=\"ID\">4751</ID></Reference></FaktVyd></SeznamFaktVyd></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock after FV delete",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":5,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":80,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n  warehouseStocks(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      articleId\n      description\n      shortCut\n      mainMeasureUnit\n      plu\n      catalogue\n      barCode\n      warehouseStockType\n      vatSpecialRegime\n      eetRegime\n      purchaseVatRate\n      salesVatRate\n      vatRateSpecialRegime\n      stockQuantity\n      reserved\n      ordered\n      isCheckMinimumQuantity\n      isCheckMaximumQuantity\n      minimumQuantity\n      maximumQuantity\n      purchasePrice\n      lastPurchasePrice\n      dateLastPurchase\n      dateLastSale\n      isPermanentSupllier\n      isFixedPurchasePrice\n      note\n      wwwDescription\n      purchaseMeasureUnit\n      salesMeasureUnit\n      definitionBasicSalePrice {\n        isWithVat\n        price\n      }\n      definitionSalePrices {\n        isWithVat\n        roundingSystem\n        roundingMode\n        salePricesMethod\n        priceCalculation\n        priceCalculationMode\n        priceLevel {\n          shortCut\n          name\n        }\n        currency {\n          code\n        }\n        salePrices {\n          sequence\n          limit\n          price\n          percentageCalculation\n        }\n      }\n      warehouse {\n        id\n        name\n        code\n        guid\n      }\n      article {\n        id\n        guid\n        description\n        shortcut\n        mainMeasureUnit\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 5,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 80,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "cleanup",
+   "tool": "delete_received_slip",
+   "args": {
+    "id": 1,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"deleted\":{\"id\":1,\"year\":2026,\"documentNumber\":\"WCHEVR6\",\"description\":\"MCP rec příjem\"},\"message\":\"Smazáno – Příjemka z účetního roku 2026: WCHEVR6 – MCP rec příjem\",\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"OK\",\"stateInfo\":\"17.12.2026 23:29:16 Import dat (OK)\\r\\n17.12.2026 23:29:16 Výsledek importu byl odeslán na S3Api.\",\"moneyReport\":[{\"action\":\"Delete\",\"reference\":{\"ID\":\"1\"},\"status\":\"Ok\"}],\"guid\":\"debdf6ec-362c-40c3-a224-2b2e4f5e6bc2\"}",
+   "exchanges": [
+    {
+     "query": "query LookupDelete_receivedSlips($skip: Int, $take: Int, $where: IInStoreDocumentFilterInput, $order: [IInStoreDocumentSortInput!]) {\n  receivedSlips(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      description\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 50,
+      "where": {
+       "id": {
+        "eq": 1
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "year": "ASC"
+       },
+       {
+        "id": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedSlips": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "year": 2026,
+          "documentNumber": "WCHEVR6",
+          "description": "MCP rec příjem"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation DeleteReceivedSlip($receivedSlip: DeleteInStoreDocument!) {\n  deleteReceivedSlip(receivedSlip: $receivedSlip) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "receivedSlip": {
+       "id": 1,
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "deleteReceivedSlip": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2",
+        "state": "OK",
+        "stateInfo": "17.12.2026 23:29:16 Import dat (OK)\r\n17.12.2026 23:29:16 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "debdf6ec-362c-40c3-a224-2b2e4f5e6bc2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>Ok</Status><SeznamPrijemka><Prijemka><Status>Ok</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"1\">Delete</Action><Reference><ID keyName=\"ID\">1</ID></Reference></Prijemka></SeznamPrijemka></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "stock after cleanup",
+   "tool": "get_warehouse_stock",
+   "args": {
+    "id": 1
+   },
+   "isError": false,
+   "text": "{\"id\":1,\"articleId\":1,\"description\":\"MCP TEST #24 artikl\",\"shortCut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\",\"plu\":\"9161\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"warehouseStockType\":\"MATERIAL\",\"vatSpecialRegime\":\"UNDEFINED\",\"eetRegime\":\"UNDEFINED\",\"purchaseVatRate\":21,\"salesVatRate\":21,\"vatRateSpecialRegime\":21,\"stockQuantity\":0,\"reserved\":0,\"ordered\":0,\"isCheckMinimumQuantity\":false,\"isCheckMaximumQuantity\":false,\"minimumQuantity\":0,\"maximumQuantity\":0,\"purchasePrice\":80,\"lastPurchasePrice\":100,\"dateLastPurchase\":\"2026-12-17T00:00:00.000+01:00\",\"dateLastSale\":\"2026-12-17T00:00:00.000+01:00\",\"isPermanentSupllier\":false,\"isFixedPurchasePrice\":false,\"note\":\"fcidez vgpc mqtnbec\",\"wwwDescription\":\"\",\"purchaseMeasureUnit\":\"MAIN_UNIT\",\"salesMeasureUnit\":\"MAIN_UNIT\",\"definitionBasicSalePrice\":{\"isWithVat\":false,\"price\":0},\"definitionSalePrices\":[{\"isWithVat\":false,\"roundingSystem\":\"UNDEFINED\",\"roundingMode\":\"MATHEMATICALLY\",\"salePricesMethod\":\"CUSTOM\",\"priceCalculation\":\"PURCHASE_PRICE\",\"priceCalculationMode\":\"MARGIN\",\"priceLevel\":null,\"currency\":null,\"salePrices\":[{\"sequence\":1,\"limit\":null,\"price\":0,\"percentageCalculation\":0},{\"sequence\":2,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":3,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":4,\"limit\":0,\"price\":0,\"percentageCalculation\":0},{\"sequence\":5,\"limit\":0,\"price\":0,\"percentageCalculation\":0}]}],\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\",\"guid\":\"aef2e738-1947-489f-ae95-c6dcb5add52a\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\",\"mainMeasureUnit\":\"ks\"}}",
+   "exchanges": [
+    {
+     "query": "query GetWarehouseStock($take: Int, $where: IWarehouseStockFilterInput) {\n  warehouseStocks(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      articleId\n      description\n      shortCut\n      mainMeasureUnit\n      plu\n      catalogue\n      barCode\n      warehouseStockType\n      vatSpecialRegime\n      eetRegime\n      purchaseVatRate\n      salesVatRate\n      vatRateSpecialRegime\n      stockQuantity\n      reserved\n      ordered\n      isCheckMinimumQuantity\n      isCheckMaximumQuantity\n      minimumQuantity\n      maximumQuantity\n      purchasePrice\n      lastPurchasePrice\n      dateLastPurchase\n      dateLastSale\n      isPermanentSupllier\n      isFixedPurchasePrice\n      note\n      wwwDescription\n      purchaseMeasureUnit\n      salesMeasureUnit\n      definitionBasicSalePrice {\n        isWithVat\n        price\n      }\n      definitionSalePrices {\n        isWithVat\n        roundingSystem\n        roundingMode\n        salePricesMethod\n        priceCalculation\n        priceCalculationMode\n        priceLevel {\n          shortCut\n          name\n        }\n        currency {\n          code\n        }\n        salePrices {\n          sequence\n          limit\n          price\n          percentageCalculation\n        }\n      }\n      warehouse {\n        id\n        name\n        code\n        guid\n      }\n      article {\n        id\n        guid\n        description\n        shortcut\n        mainMeasureUnit\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 1
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "warehouseStocks": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 1,
+          "articleId": 1,
+          "description": "MCP TEST #24 artikl",
+          "shortCut": "UDAC92",
+          "mainMeasureUnit": "ks",
+          "plu": "9161",
+          "catalogue": "UDAC92-2",
+          "barCode": "4923269244968",
+          "warehouseStockType": "MATERIAL",
+          "vatSpecialRegime": "UNDEFINED",
+          "eetRegime": "UNDEFINED",
+          "purchaseVatRate": 21,
+          "salesVatRate": 21,
+          "vatRateSpecialRegime": 21,
+          "stockQuantity": 0,
+          "reserved": 0,
+          "ordered": 0,
+          "isCheckMinimumQuantity": false,
+          "isCheckMaximumQuantity": false,
+          "minimumQuantity": 0,
+          "maximumQuantity": 0,
+          "purchasePrice": 80,
+          "lastPurchasePrice": 100,
+          "dateLastPurchase": "2026-12-17T00:00:00.000+01:00",
+          "dateLastSale": "2026-12-17T00:00:00.000+01:00",
+          "isPermanentSupllier": false,
+          "isFixedPurchasePrice": false,
+          "note": "fcidez vgpc mqtnbec",
+          "wwwDescription": "",
+          "purchaseMeasureUnit": "MAIN_UNIT",
+          "salesMeasureUnit": "MAIN_UNIT",
+          "definitionBasicSalePrice": {
+           "isWithVat": false,
+           "price": 0
+          },
+          "definitionSalePrices": [
+           {
+            "isWithVat": false,
+            "roundingSystem": "UNDEFINED",
+            "roundingMode": "MATHEMATICALLY",
+            "salePricesMethod": "CUSTOM",
+            "priceCalculation": "PURCHASE_PRICE",
+            "priceCalculationMode": "MARGIN",
+            "priceLevel": null,
+            "currency": null,
+            "salePrices": [
+             {
+              "sequence": 1,
+              "limit": null,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 2,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 3,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 4,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             },
+             {
+              "sequence": 5,
+              "limit": 0,
+              "price": 0,
+              "percentageCalculation": 0
+             }
+            ]
+           }
+          ],
+          "warehouse": {
+           "id": 1,
+           "name": "MCP Fkok sklad",
+           "code": "MCP",
+           "guid": "aef2e738-1947-489f-ae95-c6dcb5add52a"
+          },
+          "article": {
+           "id": 1,
+           "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+           "description": "MCP TEST #24 artikl",
+           "shortcut": "UDAC92",
+           "mainMeasureUnit": "ks"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "unknown import",
+   "tool": "check_import_status",
+   "args": {
+    "guid": "00000000-0000-4000-8000-000000000001"
+   },
+   "isError": true,
+   "text": "Chyba: Import s GUID 00000000-0000-4000-8000-000000000001 v agendě 00000000-0000-4000-8000-0000000000aa neexistuje nebo už vypršel (těsně po zápisu ho Money S3 ještě nemusí znát — zkus to za chvíli znovu). Pokud zápis šel do jiné agendy (např. před switch_agenda), zadej její agendaGuid — jinde import vidět není.",
+   "exchanges": [
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "00000000-0000-4000-8000-000000000001"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": null
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
