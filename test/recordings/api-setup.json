@@ -1,0 +1,4013 @@
+{
+ "scenario": "api-setup",
+ "recordedAt": "2026-12-18",
+ "note": "Live recording from the Money S3 TEST agenda, anonymized by scripts/live/anonymize.mjs (structure kept, data replaced).",
+ "steps": [
+  {
+   "label": "leftover",
+   "tool": "list_issued_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRVOPART"
+   },
+   "isError": false,
+   "text": "{\"items\":[],\"totalCount\":0,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "\n  query ListIssuedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n    issuedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n      totalCount\n      pageInfo { hasNextPage hasPreviousPage }\n      items {\n        \n  id\n  year\n  type\n  documentNumber\n  description\n  dateOfIssue\n  dateOfSettleBy\n  dateOfSettled\n  dateOfSettleFirst\n  note\n  totalWithVatHc\n  totalWithVat\n  variableSymbol\n  receivedDocumentNumber\n  paymentMethod\n  shippingMethod\n  percentageDiscount\n  lastChangeDate\n  partnerAddress {\n    company { id }\n    identificationNumber\n    businessAddress { name street municipality }\n  }\n  numericalSerie { prefix }\n  currency { code }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVOPART"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 0,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRVOPART"
+   },
+   "isError": false,
+   "text": "{\"items\":[{\"id\":23,\"year\":2026,\"type\":\"ISSUED_ORDER\",\"documentNumber\":\"MCPRVOPART\",\"description\":\"MCP rec issued ňřasfóhó\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"percentageDiscount\":0,\"lastChangeDate\":\"2026-12-18\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\"}},\"numericalSerie\":null,\"currency\":null}],\"totalCount\":1,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "\n  query ListIssuedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n    issuedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n      totalCount\n      pageInfo { hasNextPage hasPreviousPage }\n      items {\n        \n  id\n  year\n  type\n  documentNumber\n  description\n  dateOfIssue\n  dateOfSettleBy\n  dateOfSettled\n  dateOfSettleFirst\n  note\n  totalWithVatHc\n  totalWithVat\n  variableSymbol\n  receivedDocumentNumber\n  paymentMethod\n  shippingMethod\n  percentageDiscount\n  lastChangeDate\n  partnerAddress {\n    company { id }\n    identificationNumber\n    businessAddress { name street municipality }\n  }\n  numericalSerie { prefix }\n  currency { code }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVOPART"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": [
+         {
+          "id": 23,
+          "year": 2026,
+          "type": "ISSUED_ORDER",
+          "documentNumber": "MCPRVOPART",
+          "description": "MCP rec issued ňřasfóhó",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "percentageDiscount": 0,
+          "lastChangeDate": "2026-12-18",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "partially fulfilled",
+   "tool": "get_issued_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":23,\"type\":\"ISSUED_ORDER\",\"year\":2026,\"documentNumber\":\"MCPRVOPART\",\"description\":\"MCP rec issued ňřasfóhó\",\"documentTitle\":\"\",\"documentType\":\"\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"isNotReserved\":false,\"isFixedPrices\":false,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"barCode\":\"\",\"exchangeRate\":0,\"exchangeRateAmount\":0,\"userField1\":null,\"userField2\":null,\"userField3\":null,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:04:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"Gap-fdyy s.r.o.\",\"street\":\"Wcbmyasu 378\",\"municipality\":\"Vhmxá\",\"postalCode\":\"30703\",\"country\":\"Ďytpú mhzgtzwnr\"}},\"numericalSerie\":null,\"currency\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"items\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě NGJ\",\"note\":\"fcidez vgpc mqtnbec\",\"amount\":5,\"remainAmount\":2,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"estimatedPurchasePrice\":0,\"dateOfSettleFirst\":\"0001-01-01\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"serialNumber\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":0,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "\n  query GetIssuedOrder($take: Int, $where: IOrderDocumentFilterInput) {\n    issuedOrders(skip: 0, take: $take, where: $where) {\n      totalCount\n      items {\n        \n  id\n  type\n  year\n  documentNumber\n  description\n  documentTitle\n  documentType\n  dateOfIssue\n  dateOfSettleBy\n  dateOfSettled\n  dateOfSettleFirst\n  note\n  textBeforePrices\n  textBehindPrices\n  phoneNumber\n  email\n  issuedUser\n  totalWithVatHc\n  totalWithVat\n  percentageDiscount\n  numericalSerieSequence\n  isNotReserved\n  isFixedPrices\n  paymentMethod\n  shippingMethod\n  variableSymbol\n  receivedDocumentNumber\n  barCode\n  exchangeRate\n  exchangeRateAmount\n  userField1\n  userField2\n  userField3\n  lastChangeDate\n  lastChangeTime\n  partnerAddress {\n    company { id }\n    identificationNumber\n    vatIdentificationNumber\n    businessAddress { name street municipality postalCode country }\n  }\n  deliveryAddress {\n    address { name street municipality postalCode country }\n  }\n  numericalSerie { prefix }\n  currency { code }\n  centre { shortCut name }\n  jobOrder { shortCut name }\n  operation { shortCut name }\n  items {\n    \n  sequence\n  description\n  note\n  amount\n  remainAmount\n  amountUnit\n  unitPriceHc\n  unitPrice\n  vatRate\n  priceType\n  discountPercentage\n  estimatedPurchasePrice\n  dateOfSettleFirst\n  dateOfSettleBy\n  dateOfSettled\n  shortCut\n  catalogue\n  barCode\n  plu\n  serialNumber\n  warrantyType\n  warranty\n  vatSpecialRegime\n  vatRateSpecialRegime\n  year\n  warehouse { id name code }\n  article { id guid description shortcut }\n  centre { shortCut name }\n  jobOrder { shortCut name }\n  operation { shortCut name }\n  priceLevel { shortCut name }\n\n  }\n\n      }\n    }\n  }\n",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "type": "ISSUED_ORDER",
+          "year": 2026,
+          "documentNumber": "MCPRVOPART",
+          "description": "MCP rec issued ňřasfóhó",
+          "documentTitle": "",
+          "documentType": "",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "isNotReserved": false,
+          "isFixedPrices": false,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "barCode": "",
+          "exchangeRate": 0,
+          "exchangeRateAmount": 0,
+          "userField1": null,
+          "userField2": null,
+          "userField3": null,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:04:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "Gap-fdyy s.r.o.",
+            "street": "Wcbmyasu 378",
+            "municipality": "Vhmxá",
+            "postalCode": "30703",
+            "country": "Ďytpú mhzgtzwnr"
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "items": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě NGJ",
+            "note": "fcidez vgpc mqtnbec",
+            "amount": 5,
+            "remainAmount": 2,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "estimatedPurchasePrice": 0,
+            "dateOfSettleFirst": "0001-01-01",
+            "dateOfSettleBy": "2026-12-18",
+            "dateOfSettled": "0001-01-01",
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "serialNumber": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 0,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "header update",
+   "tool": "update_issued_order",
+   "args": {
+    "documentNumber": "MCPRVOPART",
+    "description": "MCP rec issued ňřasfóhó 2",
+    "note": "rec"
+   },
+   "isError": false,
+   "text": "{\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"WARNING\",\"stateInfo\":\"18.12.2026 14:05:12 Import dat (Varování): podrobnosti – viz výstupní zpráva importu.\\r\\n18.12.2026 14:05:12 Výsledek importu byl odeslán na S3Api.\",\"moneyMessages\":[\"Opravovaný nebo importovaný doklad obsahuje skladové položky nebo již vytváří vazby předchůdců a následníků. Při opravě dokladu došlo k aktualizaci pouze vybraných údajů na hlavičce dokladu. Seznam aktualizovaných proměnných je uveden v nápovědě.\"],\"moneyReport\":[{\"action\":\"Update\",\"reference\":{\"Doklad\":\"MCPRVOPART\"},\"status\":\"WarningError\",\"messages\":[\"Opravovaný nebo importovaný doklad obsahuje skladové položky nebo již vytváří vazby předchůdců a následníků. Při opravě dokladu došlo k aktualizaci pouze vybraných údajů na hlavičce dokladu. Seznam aktualizovaných proměnných je uveden v nápovědě.\"]}],\"guid\":\"436150ed-0a78-4895-ad73-7b03721d9a5a\"}",
+   "exchanges": [
+    {
+     "query": "query Lookup_issuedOrders($where: IOrderDocumentFilterInput) {\n  issuedOrders(skip: 0, take: 50, where: $where) {\n    totalCount\n    items {\n      __typename\n      year\n      id\n      year\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        vatIdentificationNumberSk\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          identificationNumber\n        }\n      }\n      deliveryAddress {\n        contactPersonName\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      items {\n        __typename\n        warehouse {\n          id\n        }\n        article {\n          id\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVOPART"
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "errors": [
+       {
+        "message": "Cannot access member 'vatIdentificationNumberSk' on path '/issuedOrders/items[0]/partnerAddress'. Member is available only for 'Sk' legislation",
+        "extensions": {
+         "code": "LEGISLATION_RESTRICTED_ACCESS"
+        }
+       }
+      ],
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "__typename": "IOrderDocument",
+          "year": 2026,
+          "id": 23,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "vatIdentificationNumberSk": null,
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "contactPersonName": "",
+           "address": {
+            "name": "Gap-fdyy s.r.o.",
+            "street": "Wcbmyasu 378",
+            "municipality": "Vhmxá",
+            "postalCode": "30703",
+            "country": "Ďytpú mhzgtzwnr"
+           }
+          },
+          "items": [
+           {
+            "__typename": "IOrderDocumentItem",
+            "warehouse": {
+             "id": 1
+            },
+            "article": {
+             "id": 1
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "query Lookup_issuedOrders($where: IOrderDocumentFilterInput) {\n  issuedOrders(skip: 0, take: 50, where: $where) {\n    totalCount\n    items {\n      __typename\n      year\n      id\n      year\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          identificationNumber\n        }\n      }\n      deliveryAddress {\n        contactPersonName\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      items {\n        __typename\n        warehouse {\n          id\n        }\n        article {\n          id\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVOPART"
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "__typename": "IOrderDocument",
+          "year": 2026,
+          "id": 23,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "contactPersonName": "",
+           "address": {
+            "name": "Gap-fdyy s.r.o.",
+            "street": "Wcbmyasu 378",
+            "municipality": "Vhmxá",
+            "postalCode": "30703",
+            "country": "Ďytpú mhzgtzwnr"
+           }
+          },
+          "items": [
+           {
+            "__typename": "IOrderDocumentItem",
+            "warehouse": {
+             "id": 1
+            },
+            "article": {
+             "id": 1
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation UpdateIssuedOrder($issuedOrder: UpdateIssuedOrder!, $definitionXMLTransfer: DefinitionXMLTransferRefInput!) {\n  updateIssuedOrder(\n    issuedOrder: $issuedOrder\n    definitionXMLTransfer: $definitionXMLTransfer\n  ) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "issuedOrder": {
+       "documentNumber": "MCPRVOPART",
+       "description": "MCP rec issued ňřasfóhó 2",
+       "note": "rec"
+      },
+      "definitionXMLTransfer": {
+       "shortCut": "_O+P+N",
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "updateIssuedOrder": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "436150ed-0a78-4895-ad73-7b03721d9a5a",
+        "state": "WARNING",
+        "stateInfo": "18.12.2026 14:05:12 Import dat (Varování): podrobnosti – viz výstupní zpráva importu.\r\n18.12.2026 14:05:12 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "436150ed-0a78-4895-ad73-7b03721d9a5a"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>WarningError</Status><SeznamObjVyd><ObjVyd><Status>WarningError</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"0\">Update</Action><Reference><ID keyName=\"Číslo dokladu\"></ID><ID keyName=\"Doklad\">MCPRVOPART</ID></Reference><ErrorInfo><ErrorTypeCoded>BusinessError</ErrorTypeCoded><ErrorTypeOther></ErrorTypeOther><ErrorDescription>Opravovaný nebo importovaný doklad obsahuje skladové položky nebo již vytváří vazby předchůdců a následníků. Při opravě dokladu došlo k aktualizaci pouze vybraných údajů na hlavičce dokladu. Seznam aktualizovaných proměnných je uveden v nápovědě.</ErrorDescription></ErrorInfo></ObjVyd></SeznamObjVyd></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "after header update",
+   "tool": "get_issued_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":23,\"type\":\"ISSUED_ORDER\",\"year\":2026,\"documentNumber\":\"MCPRVOPART\",\"description\":\"MCP rec issued ňřasfóhó 2\",\"documentTitle\":\"\",\"documentType\":\"\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"rec\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"isNotReserved\":false,\"isFixedPrices\":false,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"barCode\":\"\",\"exchangeRate\":0,\"exchangeRateAmount\":0,\"userField1\":null,\"userField2\":null,\"userField3\":null,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:05:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"Gap-fdyy s.r.o.\",\"street\":\"Wcbmyasu 378\",\"municipality\":\"Vhmxá\",\"postalCode\":\"30703\",\"country\":\"Ďytpú mhzgtzwnr\"}},\"numericalSerie\":null,\"currency\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"items\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě NGJ\",\"note\":\"fcidez vgpc mqtnbec\",\"amount\":5,\"remainAmount\":2,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"estimatedPurchasePrice\":0,\"dateOfSettleFirst\":\"0001-01-01\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"serialNumber\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":0,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "query GetIssuedOrder($take: Int, $where: IOrderDocumentFilterInput) {\n  issuedOrders(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      type\n      year\n      documentNumber\n      description\n      documentTitle\n      documentType\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      textBeforePrices\n      textBehindPrices\n      phoneNumber\n      email\n      issuedUser\n      totalWithVatHc\n      totalWithVat\n      percentageDiscount\n      numericalSerieSequence\n      isNotReserved\n      isFixedPrices\n      paymentMethod\n      shippingMethod\n      variableSymbol\n      receivedDocumentNumber\n      barCode\n      exchangeRate\n      exchangeRateAmount\n      userField1\n      userField2\n      userField3\n      lastChangeDate\n      lastChangeTime\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        vatIdentificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      items {\n        sequence\n        description\n        note\n        amount\n        remainAmount\n        amountUnit\n        unitPriceHc\n        unitPrice\n        vatRate\n        priceType\n        discountPercentage\n        estimatedPurchasePrice\n        dateOfSettleFirst\n        dateOfSettleBy\n        dateOfSettled\n        shortCut\n        catalogue\n        barCode\n        plu\n        serialNumber\n        warrantyType\n        warranty\n        vatSpecialRegime\n        vatRateSpecialRegime\n        year\n        warehouse {\n          id\n          name\n          code\n        }\n        article {\n          id\n          guid\n          description\n          shortcut\n        }\n        centre {\n          shortCut\n          name\n        }\n        jobOrder {\n          shortCut\n          name\n        }\n        operation {\n          shortCut\n          name\n        }\n        priceLevel {\n          shortCut\n          name\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "type": "ISSUED_ORDER",
+          "year": 2026,
+          "documentNumber": "MCPRVOPART",
+          "description": "MCP rec issued ňřasfóhó 2",
+          "documentTitle": "",
+          "documentType": "",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "rec",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "isNotReserved": false,
+          "isFixedPrices": false,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "barCode": "",
+          "exchangeRate": 0,
+          "exchangeRateAmount": 0,
+          "userField1": null,
+          "userField2": null,
+          "userField3": null,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:05:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "Gap-fdyy s.r.o.",
+            "street": "Wcbmyasu 378",
+            "municipality": "Vhmxá",
+            "postalCode": "30703",
+            "country": "Ďytpú mhzgtzwnr"
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "items": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě NGJ",
+            "note": "fcidez vgpc mqtnbec",
+            "amount": 5,
+            "remainAmount": 2,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "estimatedPurchasePrice": 0,
+            "dateOfSettleFirst": "0001-01-01",
+            "dateOfSettleBy": "2026-12-18",
+            "dateOfSettled": "0001-01-01",
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "serialNumber": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 0,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "after raw items update",
+   "tool": "get_issued_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":23,\"type\":\"ISSUED_ORDER\",\"year\":2026,\"documentNumber\":\"MCPRVOPART\",\"description\":\"MCP rec issued ňřasfóhó 2\",\"documentTitle\":\"\",\"documentType\":\"\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"rec\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"isNotReserved\":false,\"isFixedPrices\":false,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"barCode\":\"\",\"exchangeRate\":0,\"exchangeRateAmount\":0,\"userField1\":null,\"userField2\":null,\"userField3\":null,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:05:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"Gap-fdyy s.r.o.\",\"street\":\"Wcbmyasu 378\",\"municipality\":\"Vhmxá\",\"postalCode\":\"30703\",\"country\":\"Ďytpú mhzgtzwnr\"}},\"numericalSerie\":null,\"currency\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"items\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě NGJ\",\"note\":\"fcidez vgpc mqtnbec\",\"amount\":5,\"remainAmount\":2,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"estimatedPurchasePrice\":0,\"dateOfSettleFirst\":\"0001-01-01\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"serialNumber\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":0,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "query GetIssuedOrder($take: Int, $where: IOrderDocumentFilterInput) {\n  issuedOrders(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      type\n      year\n      documentNumber\n      description\n      documentTitle\n      documentType\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      textBeforePrices\n      textBehindPrices\n      phoneNumber\n      email\n      issuedUser\n      totalWithVatHc\n      totalWithVat\n      percentageDiscount\n      numericalSerieSequence\n      isNotReserved\n      isFixedPrices\n      paymentMethod\n      shippingMethod\n      variableSymbol\n      receivedDocumentNumber\n      barCode\n      exchangeRate\n      exchangeRateAmount\n      userField1\n      userField2\n      userField3\n      lastChangeDate\n      lastChangeTime\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        vatIdentificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      items {\n        sequence\n        description\n        note\n        amount\n        remainAmount\n        amountUnit\n        unitPriceHc\n        unitPrice\n        vatRate\n        priceType\n        discountPercentage\n        estimatedPurchasePrice\n        dateOfSettleFirst\n        dateOfSettleBy\n        dateOfSettled\n        shortCut\n        catalogue\n        barCode\n        plu\n        serialNumber\n        warrantyType\n        warranty\n        vatSpecialRegime\n        vatRateSpecialRegime\n        year\n        warehouse {\n          id\n          name\n          code\n        }\n        article {\n          id\n          guid\n          description\n          shortcut\n        }\n        centre {\n          shortCut\n          name\n        }\n        jobOrder {\n          shortCut\n          name\n        }\n        operation {\n          shortCut\n          name\n        }\n        priceLevel {\n          shortCut\n          name\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "type": "ISSUED_ORDER",
+          "year": 2026,
+          "documentNumber": "MCPRVOPART",
+          "description": "MCP rec issued ňřasfóhó 2",
+          "documentTitle": "",
+          "documentType": "",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "rec",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "isNotReserved": false,
+          "isFixedPrices": false,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "barCode": "",
+          "exchangeRate": 0,
+          "exchangeRateAmount": 0,
+          "userField1": null,
+          "userField2": null,
+          "userField3": null,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:05:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "Gap-fdyy s.r.o.",
+            "street": "Wcbmyasu 378",
+            "municipality": "Vhmxá",
+            "postalCode": "30703",
+            "country": "Ďytpú mhzgtzwnr"
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "items": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě NGJ",
+            "note": "fcidez vgpc mqtnbec",
+            "amount": 5,
+            "remainAmount": 2,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "estimatedPurchasePrice": 0,
+            "dateOfSettleFirst": "0001-01-01",
+            "dateOfSettleBy": "2026-12-18",
+            "dateOfSettled": "0001-01-01",
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "serialNumber": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 0,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "cleanup",
+   "tool": "delete_issued_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"deleted\":{\"id\":23,\"year\":2026,\"documentNumber\":\"MCPRVOPART\",\"description\":\"MCP rec issued ňřasfóhó 2\"},\"message\":\"Smazáno – Vydaná objednávka z účetního roku 2026: MCPRVOPART – MCP rec issued ňřasfóhó 2\",\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"OK\",\"stateInfo\":\"18.12.2026 14:06:06 Import dat (OK)\\r\\n18.12.2026 14:06:06 Výsledek importu byl odeslán na S3Api.\",\"moneyReport\":[{\"action\":\"Delete\",\"reference\":{\"ID\":\"23\"},\"status\":\"Ok\"}],\"guid\":\"aaaad7ec-9a07-4c02-ac43-6fd3df745dfa\"}",
+   "exchanges": [
+    {
+     "query": "query LookupDelete_issuedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  issuedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      description\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 50,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "year": "ASC"
+       },
+       {
+        "id": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "year": 2026,
+          "documentNumber": "MCPRVOPART",
+          "description": "MCP rec issued ňřasfóhó 2"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation DeleteIssuedOrder($issuedOrder: DeleteIssuedOrder!) {\n  deleteIssuedOrder(issuedOrder: $issuedOrder) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "issuedOrder": {
+       "id": 23,
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "deleteIssuedOrder": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa",
+        "state": "OK",
+        "stateInfo": "18.12.2026 14:06:06 Import dat (OK)\r\n18.12.2026 14:06:06 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "aaaad7ec-9a07-4c02-ac43-6fd3df745dfa"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>Ok</Status><SeznamObjVyd><ObjVyd><Status>Ok</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"1\">Delete</Action><Reference><ID keyName=\"ID\">23</ID></Reference></ObjVyd></SeznamObjVyd></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "leftover",
+   "tool": "list_received_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRPOPART"
+   },
+   "isError": false,
+   "text": "{\"items\":[],\"totalCount\":0,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "query ListReceivedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  receivedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n    }\n    items {\n      id\n      year\n      type\n      documentNumber\n      description\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      totalWithVatHc\n      totalWithVat\n      variableSymbol\n      receivedDocumentNumber\n      paymentMethod\n      shippingMethod\n      percentageDiscount\n      lastChangeDate\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRPOPART"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 0,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_received_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRPOPART"
+   },
+   "isError": false,
+   "text": "{\"items\":[{\"id\":23,\"year\":2026,\"type\":\"RECEIVED_ORDER\",\"documentNumber\":\"MCPRPOPART\",\"description\":\"MCP rec received ňřasfóhó\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"percentageDiscount\":0,\"lastChangeDate\":\"2026-12-18\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\"}},\"numericalSerie\":null,\"currency\":null}],\"totalCount\":1,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "query ListReceivedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  receivedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n    }\n    items {\n      id\n      year\n      type\n      documentNumber\n      description\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      totalWithVatHc\n      totalWithVat\n      variableSymbol\n      receivedDocumentNumber\n      paymentMethod\n      shippingMethod\n      percentageDiscount\n      lastChangeDate\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRPOPART"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 1,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": [
+         {
+          "id": 23,
+          "year": 2026,
+          "type": "RECEIVED_ORDER",
+          "documentNumber": "MCPRPOPART",
+          "description": "MCP rec received ňřasfóhó",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "percentageDiscount": 0,
+          "lastChangeDate": "2026-12-18",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "partially fulfilled",
+   "tool": "get_received_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":23,\"type\":\"RECEIVED_ORDER\",\"year\":2026,\"documentNumber\":\"MCPRPOPART\",\"description\":\"MCP rec received ňřasfóhó\",\"documentTitle\":\"\",\"documentType\":\"\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"isNotReserved\":false,\"isFixedPrices\":false,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"barCode\":\"\",\"exchangeRate\":0,\"exchangeRateAmount\":0,\"userField1\":null,\"userField2\":null,\"userField3\":null,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:06:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"numericalSerie\":null,\"currency\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"items\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě NGJ\",\"note\":\"fcidez vgpc mqtnbec\",\"amount\":5,\"remainAmount\":2,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"estimatedPurchasePrice\":160.3339,\"dateOfSettleFirst\":\"0001-01-01\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"serialNumber\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":21,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "query GetReceivedOrder($take: Int, $where: IOrderDocumentFilterInput) {\n  receivedOrders(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      type\n      year\n      documentNumber\n      description\n      documentTitle\n      documentType\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      textBeforePrices\n      textBehindPrices\n      phoneNumber\n      email\n      issuedUser\n      totalWithVatHc\n      totalWithVat\n      percentageDiscount\n      numericalSerieSequence\n      isNotReserved\n      isFixedPrices\n      paymentMethod\n      shippingMethod\n      variableSymbol\n      receivedDocumentNumber\n      barCode\n      exchangeRate\n      exchangeRateAmount\n      userField1\n      userField2\n      userField3\n      lastChangeDate\n      lastChangeTime\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        vatIdentificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      items {\n        sequence\n        description\n        note\n        amount\n        remainAmount\n        amountUnit\n        unitPriceHc\n        unitPrice\n        vatRate\n        priceType\n        discountPercentage\n        estimatedPurchasePrice\n        dateOfSettleFirst\n        dateOfSettleBy\n        dateOfSettled\n        shortCut\n        catalogue\n        barCode\n        plu\n        serialNumber\n        warrantyType\n        warranty\n        vatSpecialRegime\n        vatRateSpecialRegime\n        year\n        warehouse {\n          id\n          name\n          code\n        }\n        article {\n          id\n          guid\n          description\n          shortcut\n        }\n        centre {\n          shortCut\n          name\n        }\n        jobOrder {\n          shortCut\n          name\n        }\n        operation {\n          shortCut\n          name\n        }\n        priceLevel {\n          shortCut\n          name\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "type": "RECEIVED_ORDER",
+          "year": 2026,
+          "documentNumber": "MCPRPOPART",
+          "description": "MCP rec received ňřasfóhó",
+          "documentTitle": "",
+          "documentType": "",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "isNotReserved": false,
+          "isFixedPrices": false,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "barCode": "",
+          "exchangeRate": 0,
+          "exchangeRateAmount": 0,
+          "userField1": null,
+          "userField2": null,
+          "userField3": null,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:06:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "items": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě NGJ",
+            "note": "fcidez vgpc mqtnbec",
+            "amount": 5,
+            "remainAmount": 2,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "estimatedPurchasePrice": 160.3339,
+            "dateOfSettleFirst": "0001-01-01",
+            "dateOfSettleBy": "2026-12-18",
+            "dateOfSettled": "0001-01-01",
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "serialNumber": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 21,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "header update",
+   "tool": "update_received_order",
+   "args": {
+    "documentNumber": "MCPRPOPART",
+    "description": "MCP rec received ňřasfóhó 2",
+    "note": "rec"
+   },
+   "isError": false,
+   "text": "{\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"WARNING\",\"stateInfo\":\"18.12.2026 14:06:51 Import dat (Varování): podrobnosti – viz výstupní zpráva importu.\\r\\n18.12.2026 14:06:51 Výsledek importu byl odeslán na S3Api.\",\"moneyMessages\":[\"Opravovaný nebo importovaný doklad obsahuje skladové položky nebo již vytváří vazby předchůdců a následníků. Při opravě dokladu došlo k aktualizaci pouze vybraných údajů na hlavičce dokladu. Seznam aktualizovaných proměnných je uveden v nápovědě.\"],\"moneyReport\":[{\"action\":\"Update\",\"reference\":{\"Doklad\":\"MCPRPOPART\"},\"status\":\"WarningError\",\"messages\":[\"Opravovaný nebo importovaný doklad obsahuje skladové položky nebo již vytváří vazby předchůdců a následníků. Při opravě dokladu došlo k aktualizaci pouze vybraných údajů na hlavičce dokladu. Seznam aktualizovaných proměnných je uveden v nápovědě.\"]}],\"guid\":\"dccd5fa3-9956-4796-a7a5-3aaed9a33e6c\"}",
+   "exchanges": [
+    {
+     "query": "query Lookup_receivedOrders($where: IOrderDocumentFilterInput) {\n  receivedOrders(skip: 0, take: 50, where: $where) {\n    totalCount\n    items {\n      __typename\n      year\n      id\n      year\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          identificationNumber\n        }\n      }\n      deliveryAddress {\n        contactPersonName\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      items {\n        __typename\n        warehouse {\n          id\n        }\n        article {\n          id\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRPOPART"
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "__typename": "IOrderDocument",
+          "year": 2026,
+          "id": 23,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "contactPersonName": "",
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "items": [
+           {
+            "__typename": "IOrderDocumentItem",
+            "warehouse": {
+             "id": 1
+            },
+            "article": {
+             "id": 1
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation UpdateReceivedOrder($receivedOrder: UpdateReceivedOrder!, $definitionXMLTransfer: DefinitionXMLTransferRefInput!) {\n  updateReceivedOrder(\n    receivedOrder: $receivedOrder\n    definitionXMLTransfer: $definitionXMLTransfer\n  ) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "receivedOrder": {
+       "documentNumber": "MCPRPOPART",
+       "description": "MCP rec received ňřasfóhó 2",
+       "note": "rec"
+      },
+      "definitionXMLTransfer": {
+       "shortCut": "_O+P+N",
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "updateReceivedOrder": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c",
+        "state": "WARNING",
+        "stateInfo": "18.12.2026 14:06:51 Import dat (Varování): podrobnosti – viz výstupní zpráva importu.\r\n18.12.2026 14:06:51 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "dccd5fa3-9956-4796-a7a5-3aaed9a33e6c"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>WarningError</Status><SeznamObjPrij><ObjPrij><Status>WarningError</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"0\">Update</Action><Reference><ID keyName=\"Číslo dokladu\"></ID><ID keyName=\"Doklad\">MCPRPOPART</ID></Reference><ErrorInfo><ErrorTypeCoded>BusinessError</ErrorTypeCoded><ErrorTypeOther></ErrorTypeOther><ErrorDescription>Opravovaný nebo importovaný doklad obsahuje skladové položky nebo již vytváří vazby předchůdců a následníků. Při opravě dokladu došlo k aktualizaci pouze vybraných údajů na hlavičce dokladu. Seznam aktualizovaných proměnných je uveden v nápovědě.</ErrorDescription></ErrorInfo></ObjPrij></SeznamObjPrij></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "after header update",
+   "tool": "get_received_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":23,\"type\":\"RECEIVED_ORDER\",\"year\":2026,\"documentNumber\":\"MCPRPOPART\",\"description\":\"MCP rec received ňřasfóhó 2\",\"documentTitle\":\"\",\"documentType\":\"\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"rec\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"isNotReserved\":false,\"isFixedPrices\":false,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"barCode\":\"\",\"exchangeRate\":0,\"exchangeRateAmount\":0,\"userField1\":null,\"userField2\":null,\"userField3\":null,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:06:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"numericalSerie\":null,\"currency\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"items\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě NGJ\",\"note\":\"fcidez vgpc mqtnbec\",\"amount\":5,\"remainAmount\":2,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"estimatedPurchasePrice\":160.3339,\"dateOfSettleFirst\":\"0001-01-01\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"serialNumber\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":21,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "query GetReceivedOrder($take: Int, $where: IOrderDocumentFilterInput) {\n  receivedOrders(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      type\n      year\n      documentNumber\n      description\n      documentTitle\n      documentType\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      textBeforePrices\n      textBehindPrices\n      phoneNumber\n      email\n      issuedUser\n      totalWithVatHc\n      totalWithVat\n      percentageDiscount\n      numericalSerieSequence\n      isNotReserved\n      isFixedPrices\n      paymentMethod\n      shippingMethod\n      variableSymbol\n      receivedDocumentNumber\n      barCode\n      exchangeRate\n      exchangeRateAmount\n      userField1\n      userField2\n      userField3\n      lastChangeDate\n      lastChangeTime\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        vatIdentificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      items {\n        sequence\n        description\n        note\n        amount\n        remainAmount\n        amountUnit\n        unitPriceHc\n        unitPrice\n        vatRate\n        priceType\n        discountPercentage\n        estimatedPurchasePrice\n        dateOfSettleFirst\n        dateOfSettleBy\n        dateOfSettled\n        shortCut\n        catalogue\n        barCode\n        plu\n        serialNumber\n        warrantyType\n        warranty\n        vatSpecialRegime\n        vatRateSpecialRegime\n        year\n        warehouse {\n          id\n          name\n          code\n        }\n        article {\n          id\n          guid\n          description\n          shortcut\n        }\n        centre {\n          shortCut\n          name\n        }\n        jobOrder {\n          shortCut\n          name\n        }\n        operation {\n          shortCut\n          name\n        }\n        priceLevel {\n          shortCut\n          name\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "type": "RECEIVED_ORDER",
+          "year": 2026,
+          "documentNumber": "MCPRPOPART",
+          "description": "MCP rec received ňřasfóhó 2",
+          "documentTitle": "",
+          "documentType": "",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "rec",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "isNotReserved": false,
+          "isFixedPrices": false,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "barCode": "",
+          "exchangeRate": 0,
+          "exchangeRateAmount": 0,
+          "userField1": null,
+          "userField2": null,
+          "userField3": null,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:06:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "items": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě NGJ",
+            "note": "fcidez vgpc mqtnbec",
+            "amount": 5,
+            "remainAmount": 2,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "estimatedPurchasePrice": 160.3339,
+            "dateOfSettleFirst": "0001-01-01",
+            "dateOfSettleBy": "2026-12-18",
+            "dateOfSettled": "0001-01-01",
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "serialNumber": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 21,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "after raw items update",
+   "tool": "get_received_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":23,\"type\":\"RECEIVED_ORDER\",\"year\":2026,\"documentNumber\":\"MCPRPOPART\",\"description\":\"MCP rec received ňřasfóhó 2\",\"documentTitle\":\"\",\"documentType\":\"\",\"dateOfIssue\":\"2026-12-18\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"dateOfSettleFirst\":null,\"note\":\"rec\",\"textBeforePrices\":\"\",\"textBehindPrices\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"issuedUser\":\"esstdzbicobil\",\"totalWithVatHc\":806,\"totalWithVat\":0,\"percentageDiscount\":0,\"numericalSerieSequence\":0,\"isNotReserved\":false,\"isFixedPrices\":false,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"variableSymbol\":\"\",\"receivedDocumentNumber\":\"\",\"barCode\":\"\",\"exchangeRate\":0,\"exchangeRateAmount\":0,\"userField1\":null,\"userField2\":null,\"userField3\":null,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:07:00\",\"partnerAddress\":{\"company\":null,\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"numericalSerie\":null,\"currency\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"items\":[{\"sequence\":1,\"description\":\"MCP rec xuiýě NGJ\",\"note\":\"fcidez vgpc mqtnbec\",\"amount\":5,\"remainAmount\":2,\"amountUnit\":\"ks\",\"unitPriceHc\":100,\"unitPrice\":0,\"vatRate\":21,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"estimatedPurchasePrice\":160.3339,\"dateOfSettleFirst\":\"0001-01-01\",\"dateOfSettleBy\":\"2026-12-18\",\"dateOfSettled\":\"0001-01-01\",\"shortCut\":\"UDAC92\",\"catalogue\":\"UDAC92-2\",\"barCode\":\"4923269244968\",\"plu\":\"9161\",\"serialNumber\":\"\",\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"vatSpecialRegime\":\"UNDEFINED\",\"vatRateSpecialRegime\":21,\"year\":2026,\"warehouse\":{\"id\":1,\"name\":\"MCP Fkok sklad\",\"code\":\"MCP\"},\"article\":{\"id\":1,\"guid\":\"7d628e89-5e03-44b4-a2c6-81ffed7d82b8\",\"description\":\"MCP TEST #24 artikl\",\"shortcut\":\"UDAC92\"},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"priceLevel\":null}]}",
+   "exchanges": [
+    {
+     "query": "query GetReceivedOrder($take: Int, $where: IOrderDocumentFilterInput) {\n  receivedOrders(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      type\n      year\n      documentNumber\n      description\n      documentTitle\n      documentType\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      textBeforePrices\n      textBehindPrices\n      phoneNumber\n      email\n      issuedUser\n      totalWithVatHc\n      totalWithVat\n      percentageDiscount\n      numericalSerieSequence\n      isNotReserved\n      isFixedPrices\n      paymentMethod\n      shippingMethod\n      variableSymbol\n      receivedDocumentNumber\n      barCode\n      exchangeRate\n      exchangeRateAmount\n      userField1\n      userField2\n      userField3\n      lastChangeDate\n      lastChangeTime\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        vatIdentificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      items {\n        sequence\n        description\n        note\n        amount\n        remainAmount\n        amountUnit\n        unitPriceHc\n        unitPrice\n        vatRate\n        priceType\n        discountPercentage\n        estimatedPurchasePrice\n        dateOfSettleFirst\n        dateOfSettleBy\n        dateOfSettled\n        shortCut\n        catalogue\n        barCode\n        plu\n        serialNumber\n        warrantyType\n        warranty\n        vatSpecialRegime\n        vatRateSpecialRegime\n        year\n        warehouse {\n          id\n          name\n          code\n        }\n        article {\n          id\n          guid\n          description\n          shortcut\n        }\n        centre {\n          shortCut\n          name\n        }\n        jobOrder {\n          shortCut\n          name\n        }\n        operation {\n          shortCut\n          name\n        }\n        priceLevel {\n          shortCut\n          name\n        }\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "type": "RECEIVED_ORDER",
+          "year": 2026,
+          "documentNumber": "MCPRPOPART",
+          "description": "MCP rec received ňřasfóhó 2",
+          "documentTitle": "",
+          "documentType": "",
+          "dateOfIssue": "2026-12-18",
+          "dateOfSettleBy": "2026-12-18",
+          "dateOfSettled": "0001-01-01",
+          "dateOfSettleFirst": null,
+          "note": "rec",
+          "textBeforePrices": "",
+          "textBehindPrices": "",
+          "phoneNumber": "",
+          "email": "",
+          "issuedUser": "esstdzbicobil",
+          "totalWithVatHc": 806,
+          "totalWithVat": 0,
+          "percentageDiscount": 0,
+          "numericalSerieSequence": 0,
+          "isNotReserved": false,
+          "isFixedPrices": false,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "variableSymbol": "",
+          "receivedDocumentNumber": "",
+          "barCode": "",
+          "exchangeRate": 0,
+          "exchangeRateAmount": 0,
+          "userField1": null,
+          "userField2": null,
+          "userField3": null,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:07:00",
+          "partnerAddress": {
+           "company": null,
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "numericalSerie": null,
+          "currency": null,
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "items": [
+           {
+            "sequence": 1,
+            "description": "MCP rec xuiýě NGJ",
+            "note": "fcidez vgpc mqtnbec",
+            "amount": 5,
+            "remainAmount": 2,
+            "amountUnit": "ks",
+            "unitPriceHc": 100,
+            "unitPrice": 0,
+            "vatRate": 21,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "estimatedPurchasePrice": 160.3339,
+            "dateOfSettleFirst": "0001-01-01",
+            "dateOfSettleBy": "2026-12-18",
+            "dateOfSettled": "0001-01-01",
+            "shortCut": "UDAC92",
+            "catalogue": "UDAC92-2",
+            "barCode": "4923269244968",
+            "plu": "9161",
+            "serialNumber": "",
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "vatSpecialRegime": "UNDEFINED",
+            "vatRateSpecialRegime": 21,
+            "year": 2026,
+            "warehouse": {
+             "id": 1,
+             "name": "MCP Fkok sklad",
+             "code": "MCP"
+            },
+            "article": {
+             "id": 1,
+             "guid": "7d628e89-5e03-44b4-a2c6-81ffed7d82b8",
+             "description": "MCP TEST #24 artikl",
+             "shortcut": "UDAC92"
+            },
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "priceLevel": null
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "cleanup",
+   "tool": "delete_received_order",
+   "args": {
+    "id": 23,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"deleted\":{\"id\":23,\"year\":2026,\"documentNumber\":\"MCPRPOPART\",\"description\":\"MCP rec received ňřasfóhó 2\"},\"message\":\"Smazáno – Přijatá objednávka z účetního roku 2026: MCPRPOPART – MCP rec received ňřasfóhó 2\",\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"OK\",\"stateInfo\":\"18.12.2026 14:07:36 Import dat (OK)\\r\\n18.12.2026 14:07:36 Výsledek importu byl odeslán na S3Api.\",\"moneyReport\":[{\"action\":\"Delete\",\"reference\":{\"ID\":\"23\"},\"status\":\"Ok\"}],\"guid\":\"14e266a4-a708-495d-ad22-f19cfcaa8be2\"}",
+   "exchanges": [
+    {
+     "query": "query LookupDelete_receivedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  receivedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      description\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 50,
+      "where": {
+       "id": {
+        "eq": 23
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "year": "ASC"
+       },
+       {
+        "id": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "receivedOrders": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 23,
+          "year": 2026,
+          "documentNumber": "MCPRPOPART",
+          "description": "MCP rec received ňřasfóhó 2"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation DeleteReceivedOrder($receivedOrder: DeleteReceivedOrder!) {\n  deleteReceivedOrder(receivedOrder: $receivedOrder) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "receivedOrder": {
+       "id": 23,
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "deleteReceivedOrder": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "14e266a4-a708-495d-ad22-f19cfcaa8be2",
+        "state": "OK",
+        "stateInfo": "18.12.2026 14:07:36 Import dat (OK)\r\n18.12.2026 14:07:36 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "14e266a4-a708-495d-ad22-f19cfcaa8be2"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>Ok</Status><SeznamObjPrij><ObjPrij><Status>Ok</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"1\">Delete</Action><Reference><ID keyName=\"ID\">23</ID></Reference></ObjPrij></SeznamObjPrij></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRVONS"
+   },
+   "isError": false,
+   "text": "{\"items\":[],\"totalCount\":0,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "query ListIssuedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  issuedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n    }\n    items {\n      id\n      year\n      type\n      documentNumber\n      description\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      totalWithVatHc\n      totalWithVat\n      variableSymbol\n      receivedDocumentNumber\n      paymentMethod\n      shippingMethod\n      percentageDiscount\n      lastChangeDate\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVONS"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 0,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRVONS"
+   },
+   "isError": false,
+   "text": "{\"items\":[],\"totalCount\":0,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "query ListIssuedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  issuedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n    }\n    items {\n      id\n      year\n      type\n      documentNumber\n      description\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      totalWithVatHc\n      totalWithVat\n      variableSymbol\n      receivedDocumentNumber\n      paymentMethod\n      shippingMethod\n      percentageDiscount\n      lastChangeDate\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVONS"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 0,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_orders",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "MCPRVONS"
+   },
+   "isError": false,
+   "text": "{\"items\":[],\"totalCount\":0,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "query ListIssuedOrders($skip: Int, $take: Int, $where: IOrderDocumentFilterInput, $order: [IOrderDocumentSortInput!]) {\n  issuedOrders(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n    }\n    items {\n      id\n      year\n      type\n      documentNumber\n      description\n      dateOfIssue\n      dateOfSettleBy\n      dateOfSettled\n      dateOfSettleFirst\n      note\n      totalWithVatHc\n      totalWithVat\n      variableSymbol\n      receivedDocumentNumber\n      paymentMethod\n      shippingMethod\n      percentageDiscount\n      lastChangeDate\n      partnerAddress {\n        company {\n          id\n        }\n        identificationNumber\n        businessAddress {\n          name\n          street\n          municipality\n        }\n      }\n      numericalSerie {\n        prefix\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "MCPRVONS"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedOrders": {
+        "totalCount": 0,
+        "pageInfo": {
+         "hasNextPage": false,
+         "hasPreviousPage": false
+        },
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_invoices",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "CGIMEO66"
+   },
+   "isError": false,
+   "text": "{\"warning\":\"Ze stránky bylo vyřazeno 1 smazaných záznamů (isDeleted: true). totalCount a stránkování je zahrnují — Money S3 smazané záznamy eviduje dál a API je neumí odfiltrovat. Vypsat je jde přes includeDeleted: true.\",\"items\":[],\"totalCount\":1,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false,\"deletedOnPage\":1}",
+   "exchanges": [
+    {
+     "query": "query ListIssuedInvoices($skip: Int, $take: Int, $where: IIssuedInvoiceFilterInput, $order: [IIssuedInvoiceSortInput!]) {\n  issuedInvoices(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      isDeleted\n      description\n      variableSymbol\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfMaturity\n      dateOfPayment\n      totalWithVatHc\n      remainingAmountToPayHc\n      isBilled\n      year\n      partnerAddress {\n        identificationNumber\n        businessAddress {\n          name\n        }\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "CGIMEO66"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4701,
+          "guid": "fc3f25f1-ec1b-485a-abbc-38945809eb29",
+          "documentNumber": "CGIMEO66",
+          "isDeleted": true,
+          "description": "MCP rec -37120",
+          "variableSymbol": "37",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-18",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "totalWithVatHc": 15.3,
+          "remainingAmountToPayHc": 15.3,
+          "isBilled": false,
+          "year": 2026,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": ""
+           }
+          },
+          "currency": null
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_invoices",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "CGIMEO66"
+   },
+   "isError": false,
+   "text": "{\"warning\":\"Ze stránky bylo vyřazeno 1 smazaných záznamů (isDeleted: true). totalCount a stránkování je zahrnují — Money S3 smazané záznamy eviduje dál a API je neumí odfiltrovat. Vypsat je jde přes includeDeleted: true.\",\"items\":[{\"id\":4702,\"guid\":\"9e70ae1c-baa9-46db-a2f0-6194f233066b\",\"documentNumber\":\"CGIMEO66\",\"isDeleted\":false,\"description\":\"MCP rec -37120\",\"variableSymbol\":\"37\",\"invoiceType\":\"NORMAL\",\"isCreditNote\":false,\"cancel\":\"WITHOUT_CANCEL\",\"dateOfIssue\":\"2026-12-18\",\"dateOfMaturity\":\"2026-12-31\",\"dateOfPayment\":\"0001-01-01\",\"totalWithVatHc\":15.3,\"remainingAmountToPayHc\":15.3,\"isBilled\":false,\"year\":2026,\"partnerAddress\":{\"identificationNumber\":\"\",\"businessAddress\":{\"name\":\"\"}},\"currency\":null}],\"totalCount\":2,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false,\"deletedOnPage\":1}",
+   "exchanges": [
+    {
+     "query": "query ListIssuedInvoices($skip: Int, $take: Int, $where: IIssuedInvoiceFilterInput, $order: [IIssuedInvoiceSortInput!]) {\n  issuedInvoices(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      isDeleted\n      description\n      variableSymbol\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfMaturity\n      dateOfPayment\n      totalWithVatHc\n      remainingAmountToPayHc\n      isBilled\n      year\n      partnerAddress {\n        identificationNumber\n        businessAddress {\n          name\n        }\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "CGIMEO66"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 2,
+        "items": [
+         {
+          "id": 4701,
+          "guid": "fc3f25f1-ec1b-485a-abbc-38945809eb29",
+          "documentNumber": "CGIMEO66",
+          "isDeleted": true,
+          "description": "MCP rec -37120",
+          "variableSymbol": "37",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-18",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "totalWithVatHc": 15.3,
+          "remainingAmountToPayHc": 15.3,
+          "isBilled": false,
+          "year": 2026,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": ""
+           }
+          },
+          "currency": null
+         },
+         {
+          "id": 4702,
+          "guid": "9e70ae1c-baa9-46db-a2f0-6194f233066b",
+          "documentNumber": "CGIMEO66",
+          "isDeleted": false,
+          "description": "MCP rec -37120",
+          "variableSymbol": "37",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-18",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "totalWithVatHc": 15.3,
+          "remainingAmountToPayHc": 15.3,
+          "isBilled": false,
+          "year": 2026,
+          "partnerAddress": {
+           "identificationNumber": "",
+           "businessAddress": {
+            "name": ""
+           }
+          },
+          "currency": null
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "written despite payOn blank",
+   "tool": "get_issued_invoice",
+   "args": {
+    "id": 4702,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"id\":4702,\"guid\":\"9e70ae1c-baa9-46db-a2f0-6194f233066b\",\"documentNumber\":\"CGIMEO66\",\"registrationNumber\":\"\",\"description\":\"MCP rec -37120\",\"variableSymbol\":\"37\",\"specificSymbol\":\"\",\"pairingSymbol\":\"\",\"orderNumber\":\"\",\"invoiceType\":\"NORMAL\",\"isCreditNote\":false,\"cancel\":\"WITHOUT_CANCEL\",\"dateOfIssue\":\"2026-12-18\",\"dateOfTaxing\":\"2026-12-18\",\"dateOfMaturity\":\"2026-12-31\",\"dateOfPayment\":\"0001-01-01\",\"dateOfAccountingEvent\":\"2026-12-18\",\"dateOfVatApplication\":\"0001-01-01\",\"dateOfCreditNote\":\"0001-01-01\",\"dateOfStockMovement\":\"2026-12-18\",\"totalWithVatHc\":15.3,\"amountToPayHc\":15.3,\"remainingAmountToPayHc\":15.3,\"amountToPay\":0,\"remainingAmountToPay\":0,\"exchangeRate\":1,\"exchangeRateAmount\":1,\"isBilled\":false,\"isDeleted\":false,\"isLock\":false,\"isSimplifiedTaxReceipt\":false,\"isPriceCorrection\":false,\"isNotAccounting\":true,\"percentageDiscount\":0,\"paymentMethod\":\"\",\"shippingMethod\":\"\",\"paymentDocumentNumber\":\"\",\"phoneNumber\":\"\",\"email\":\"\",\"barCode\":\"\",\"documentType\":\"\",\"issuedUser\":\"esstdzbicobil\",\"year\":2026,\"lastChangeDate\":\"2026-12-18\",\"lastChangeTime\":\"14:09:00\",\"invoiceTextBeforePrices\":\"\",\"invoiceTextBehindPrices\":\"\",\"partnerAddress\":{\"identificationNumber\":\"\",\"vatIdentificationNumber\":\"\",\"contactPersonName\":\"\",\"businessAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"billingAddress\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"},\"company\":null},\"deliveryAddress\":{\"address\":{\"name\":\"\",\"street\":\"\",\"municipality\":\"\",\"postalCode\":\"\",\"country\":\"\"}},\"currency\":null,\"numericalSerie\":null,\"accountAssignment\":{\"accountAssignmentAcc\":null,\"accountAssignmentTr\":null},\"centre\":null,\"jobOrder\":null,\"operation\":null,\"vatClassification\":null,\"constantSymbol\":null,\"payOn\":{\"shortCut\":\"BAN\",\"description\":\"Tťějř bankovní účet\"},\"vatRateSummary\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":0,\"totalVat\":0}],\"vatRateSummaryHc\":[{\"vatRate\":0,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":12,\"totalWithoutVat\":0,\"totalVat\":0},{\"vatRate\":21,\"totalWithoutVat\":10,\"totalVat\":1.1}],\"items\":[{\"type\":\"NORMAL\",\"description\":\"MCP rec hnhčbm\",\"note\":\"\",\"catalogue\":\"\",\"amountUnit\":\"\",\"amount\":1,\"vatRate\":21,\"unitPriceHc\":10,\"unitPrice\":0,\"priceType\":\"WITHOUT_VAT\",\"discountPercentage\":0,\"sequence\":1,\"warrantyType\":\"UNDEFINED\",\"warranty\":0,\"isDeposit\":false,\"isTaxed\":false,\"isInverse\":false,\"barCode\":\"\",\"shortCut\":\"\",\"plu\":\"\",\"weight\":0,\"serialNumber\":\"\",\"accountAssignment\":{\"accountAssignmentAcc\":null},\"vatClassification\":null,\"centre\":null,\"jobOrder\":null,\"operation\":null,\"stockItem\":null}],\"payments\":[]}",
+   "exchanges": [
+    {
+     "query": "query GetIssuedInvoice($take: Int, $where: IIssuedInvoiceFilterInput) {\n  issuedInvoices(skip: 0, take: $take, where: $where) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      registrationNumber\n      description\n      variableSymbol\n      specificSymbol\n      pairingSymbol\n      orderNumber\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfTaxing\n      dateOfMaturity\n      dateOfPayment\n      dateOfAccountingEvent\n      dateOfVatApplication\n      dateOfCreditNote\n      dateOfStockMovement\n      totalWithVatHc\n      amountToPayHc\n      remainingAmountToPayHc\n      amountToPay\n      remainingAmountToPay\n      exchangeRate\n      exchangeRateAmount\n      isBilled\n      isDeleted\n      isLock\n      isSimplifiedTaxReceipt\n      isPriceCorrection\n      isNotAccounting\n      percentageDiscount\n      paymentMethod\n      shippingMethod\n      paymentDocumentNumber\n      phoneNumber\n      email\n      barCode\n      documentType\n      issuedUser\n      year\n      lastChangeDate\n      lastChangeTime\n      invoiceTextBeforePrices\n      invoiceTextBehindPrices\n      partnerAddress {\n        identificationNumber\n        vatIdentificationNumber\n        contactPersonName\n        businessAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        billingAddress {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n        company {\n          id\n          guid\n        }\n      }\n      deliveryAddress {\n        address {\n          name\n          street\n          municipality\n          postalCode\n          country\n        }\n      }\n      currency {\n        code\n        exchangeRateAmount\n        country\n      }\n      numericalSerie {\n        prefix\n        number\n        isNonSignificantZeros\n      }\n      accountAssignment {\n        accountAssignmentAcc {\n          shortCut\n          type\n        }\n        accountAssignmentTr {\n          shortCut\n          type\n        }\n      }\n      centre {\n        shortCut\n        name\n      }\n      jobOrder {\n        shortCut\n        name\n      }\n      operation {\n        shortCut\n        name\n      }\n      vatClassification {\n        shortCut\n        description\n      }\n      constantSymbol {\n        code\n        description\n      }\n      payOn {\n        shortCut\n        description\n      }\n      vatRateSummary {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      vatRateSummaryHc {\n        vatRate\n        totalWithoutVat\n        totalVat\n      }\n      items {\n        type\n        description\n        note\n        catalogue\n        amountUnit\n        amount\n        vatRate\n        unitPriceHc\n        unitPrice\n        priceType\n        discountPercentage\n        sequence\n        warrantyType\n        warranty\n        isDeposit\n        isTaxed\n        isInverse\n        barCode\n        shortCut\n        plu\n        weight\n        serialNumber\n        accountAssignment {\n          accountAssignmentAcc {\n            shortCut\n          }\n        }\n        vatClassification {\n          shortCut\n          description\n        }\n        centre {\n          shortCut\n        }\n        jobOrder {\n          shortCut\n        }\n        operation {\n          shortCut\n        }\n        stockItem {\n          description\n        }\n      }\n      payments {\n        paidDocumentId\n        paidDocumentType\n        paidDocumentYear\n        paymentDocumentId\n        paymentDocumentType\n        paymentDocumentYear\n        paymentMovement\n        paymentMethod\n        paymentDocumentAmountHc\n        paymentDocumentAmount\n        paidDocumentAmount\n        paidDocumentExchangeRate\n        paidDocumentExchangeRateAmount\n        paymentDocumentExchangeRate\n        paymentDocumentExchangeRateAmount\n        paidDocumentCurrency {\n          code\n        }\n        paymentDocumentCurrency {\n          code\n        }\n        revaluation\n        rateDifferenceType\n        rateDifferenceInternalDocumentId\n        nonMonetaryPayment {\n          code\n          description\n        }\n        note\n      }\n    }\n  }\n}",
+     "variables": {
+      "take": 2,
+      "where": {
+       "id": {
+        "eq": 2679
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4702,
+          "guid": "9e70ae1c-baa9-46db-a2f0-6194f233066b",
+          "documentNumber": "CGIMEO66",
+          "registrationNumber": "",
+          "description": "MCP rec -37120",
+          "variableSymbol": "37",
+          "specificSymbol": "",
+          "pairingSymbol": "",
+          "orderNumber": "",
+          "invoiceType": "NORMAL",
+          "isCreditNote": false,
+          "cancel": "WITHOUT_CANCEL",
+          "dateOfIssue": "2026-12-18",
+          "dateOfTaxing": "2026-12-18",
+          "dateOfMaturity": "2026-12-31",
+          "dateOfPayment": "0001-01-01",
+          "dateOfAccountingEvent": "2026-12-18",
+          "dateOfVatApplication": "0001-01-01",
+          "dateOfCreditNote": "0001-01-01",
+          "dateOfStockMovement": "2026-12-18",
+          "totalWithVatHc": 15.3,
+          "amountToPayHc": 15.3,
+          "remainingAmountToPayHc": 15.3,
+          "amountToPay": 0,
+          "remainingAmountToPay": 0,
+          "exchangeRate": 1,
+          "exchangeRateAmount": 1,
+          "isBilled": false,
+          "isDeleted": false,
+          "isLock": false,
+          "isSimplifiedTaxReceipt": false,
+          "isPriceCorrection": false,
+          "isNotAccounting": true,
+          "percentageDiscount": 0,
+          "paymentMethod": "",
+          "shippingMethod": "",
+          "paymentDocumentNumber": "",
+          "phoneNumber": "",
+          "email": "",
+          "barCode": "",
+          "documentType": "",
+          "issuedUser": "esstdzbicobil",
+          "year": 2026,
+          "lastChangeDate": "2026-12-18",
+          "lastChangeTime": "14:09:00",
+          "invoiceTextBeforePrices": "",
+          "invoiceTextBehindPrices": "",
+          "partnerAddress": {
+           "identificationNumber": "",
+           "vatIdentificationNumber": "",
+           "contactPersonName": "",
+           "businessAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "billingAddress": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           },
+           "company": null
+          },
+          "deliveryAddress": {
+           "address": {
+            "name": "",
+            "street": "",
+            "municipality": "",
+            "postalCode": "",
+            "country": ""
+           }
+          },
+          "currency": null,
+          "numericalSerie": null,
+          "accountAssignment": {
+           "accountAssignmentAcc": null,
+           "accountAssignmentTr": null
+          },
+          "centre": null,
+          "jobOrder": null,
+          "operation": null,
+          "vatClassification": null,
+          "constantSymbol": null,
+          "payOn": {
+           "shortCut": "BAN",
+           "description": "Tťějř bankovní účet"
+          },
+          "vatRateSummary": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           }
+          ],
+          "vatRateSummaryHc": [
+           {
+            "vatRate": 0,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 12,
+            "totalWithoutVat": 0,
+            "totalVat": 0
+           },
+           {
+            "vatRate": 21,
+            "totalWithoutVat": 10,
+            "totalVat": 1.1
+           }
+          ],
+          "items": [
+           {
+            "type": "NORMAL",
+            "description": "MCP rec hnhčbm",
+            "note": "",
+            "catalogue": "",
+            "amountUnit": "",
+            "amount": 1,
+            "vatRate": 21,
+            "unitPriceHc": 10,
+            "unitPrice": 0,
+            "priceType": "WITHOUT_VAT",
+            "discountPercentage": 0,
+            "sequence": 1,
+            "warrantyType": "UNDEFINED",
+            "warranty": 0,
+            "isDeposit": false,
+            "isTaxed": false,
+            "isInverse": false,
+            "barCode": "",
+            "shortCut": "",
+            "plu": "",
+            "weight": 0,
+            "serialNumber": "",
+            "accountAssignment": {
+             "accountAssignmentAcc": null
+            },
+            "vatClassification": null,
+            "centre": null,
+            "jobOrder": null,
+            "operation": null,
+            "stockItem": null
+           }
+          ],
+          "payments": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "cleanup",
+   "tool": "delete_issued_invoice",
+   "args": {
+    "id": 4702,
+    "year": 2026
+   },
+   "isError": false,
+   "text": "{\"deleted\":{\"id\":4702,\"year\":2026,\"documentNumber\":\"CGIMEO66\",\"description\":\"MCP rec -37120\"},\"message\":\"Smazáno – Vydaná faktura z účetního roku 2026: CGIMEO66 – MCP rec -37120\",\"agendaGuid\":\"00000000-0000-4000-8000-0000000000aa\",\"success\":true,\"state\":\"OK\",\"stateInfo\":\"18.12.2026 14:09:41 Import dat (OK)\\r\\n18.12.2026 14:09:41 Výsledek importu byl odeslán na S3Api.\",\"moneyReport\":[{\"action\":\"Delete\",\"reference\":{\"ID\":\"8964\"},\"status\":\"Ok\"}],\"guid\":\"0f502e62-382c-471d-a57d-74b168c1685d\"}",
+   "exchanges": [
+    {
+     "query": "query LookupDelete_issuedInvoices($skip: Int, $take: Int, $where: IIssuedInvoiceFilterInput, $order: [IIssuedInvoiceSortInput!]) {\n  issuedInvoices(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      description\n      isDeleted\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 50,
+      "where": {
+       "id": {
+        "eq": 2679
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "year": "ASC"
+       },
+       {
+        "id": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 1,
+        "items": [
+         {
+          "id": 4702,
+          "year": 2026,
+          "documentNumber": "CGIMEO66",
+          "description": "MCP rec -37120",
+          "isDeleted": false
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation DeleteIssuedInvoice($issuedInvoice: DeleteIssuedInvoice!) {\n  deleteIssuedInvoice(issuedInvoice: $issuedInvoice) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "issuedInvoice": {
+       "id": 4702,
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "deleteIssuedInvoice": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "0f502e62-382c-471d-a57d-74b168c1685d",
+        "state": "OK",
+        "stateInfo": "18.12.2026 14:09:41 Import dat (OK)\r\n18.12.2026 14:09:41 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "0f502e62-382c-471d-a57d-74b168c1685d"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>Ok</Status><SeznamFaktVyd><FaktVyd><Status>Ok</Status><Action IdentifyResult=\"ExistingValue\" ImportMode=\"Update\" DeleteImport=\"1\">Delete</Action><Reference><ID keyName=\"ID\">8964</ID></Reference></FaktVyd></SeznamFaktVyd></MoneyReport>\r\n"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "tool: payOn unknown",
+   "tool": "create_issued_invoice",
+   "args": {
+    "documentNumber": "XQFHYB58",
+    "dateOfIssue": "2026-12-18",
+    "dateOfTaxing": "2026-12-18",
+    "dateOfMaturity": "2026-12-31",
+    "description": "MCP rec -37120 tool",
+    "paymentAccountShortCut": "MCPNEEX",
+    "items": [
+     {
+      "description": "MCP rec hnhčbm",
+      "amount": 1,
+      "unitPriceHc": 10,
+      "vatRate": 21,
+      "priceType": "WITHOUT_VAT"
+     }
+    ]
+   },
+   "isError": true,
+   "text": "Chyba: Import selhal (ERROR): Money S3 hlásí:\n- [-37120] Uvedli jste neplatnou zkratku účtu nebo pokladny. Vyberte jinou ze seznamu.\n\n{\n  \"agendaGuid\": \"00000000-0000-4000-8000-0000000000aa\",\n  \"guid\": \"e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74\",\n  \"state\": \"ERROR\",\n  \"stateInfo\": \"18.12.2026 14:10:02 Import dat (Chyba): podrobnosti – viz výstupní zpráva importu.\\r\\n18.12.2026 14:10:02 Výsledek importu byl odeslán na S3Api.\",\n  \"moneyMessages\": [\n    \"[-37120] Uvedli jste neplatnou zkratku účtu nebo pokladny. Vyberte jinou ze seznamu.\"\n  ],\n  \"moneyReport\": [\n    {\n      \"action\": \"Add\",\n      \"reference\": {\n        \"Doklad\": \"XQFHYB58\"\n      },\n      \"status\": \"FatalError\",\n      \"messages\": [\n        \"[-37120] Uvedli jste neplatnou zkratku účtu nebo pokladny. Vyberte jinou ze seznamu.\"\n      ]\n    }\n  ]\n}\n\nNápověda: Zkratka účtu úhrady nebo pokladny chybí, nebo v agendě neexistuje. Ověřte ji v list_bank_account_cash_boxes (v účetním roce dokladu) a zadejte paymentAccountShortCut (faktury, závazky), cashBoxShortCut (pokladní doklad) nebo bankAccountShortCut (bankovní doklad); bez ní se použije účet z XML definice přenosu, pokud ho přednastavuje.",
+   "exchanges": [
+    {
+     "query": "query ListYears {\n  years {\n    id\n    year\n    dateFrom\n    dateTo\n  }\n}",
+     "variables": {},
+     "status": 200,
+     "response": {
+      "data": {
+       "years": [
+        {
+         "id": "228",
+         "year": 2025,
+         "dateFrom": "2025-01-01T00:00:00.000+01:00",
+         "dateTo": "2025-12-31T00:00:00.000+01:00"
+        },
+        {
+         "id": "250",
+         "year": 2026,
+         "dateFrom": "2026-01-01T00:00:00.000+01:00",
+         "dateTo": "2026-12-31T00:00:00.000+01:00"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "query": "query CreateNumberCheck_issuedInvoices($where: IIssuedInvoiceFilterInput) {\n  issuedInvoices(skip: 0, take: 5, where: $where) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      isDeleted\n    }\n  }\n}",
+     "variables": {
+      "where": {
+       "documentNumber": {
+        "eq": "XQFHYB58"
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 0,
+        "items": []
+       }
+      }
+     }
+    },
+    {
+     "query": "mutation CreateIssuedInvoice($issuedInvoice: IssuedInvoiceInput!, $definitionXMLTransfer: DefinitionXMLTransferRefInput!) {\n  createIssuedInvoice(\n    issuedInvoice: $issuedInvoice\n    definitionXMLTransfer: $definitionXMLTransfer\n  ) {\n    guid\n    isSuccess\n  }\n}",
+     "variables": {
+      "issuedInvoice": {
+       "dateOfIssue": "2026-12-18",
+       "dateOfTaxing": "2026-12-18",
+       "dateOfMaturity": "2026-12-31",
+       "documentNumber": "XQFHYB58",
+       "description": "MCP rec -37120 tool",
+       "invoiceType": "NORMAL",
+       "payOn": {
+        "shortCut": "MCPNEEX"
+       },
+       "items": [
+        {
+         "description": "MCP rec hnhčbm",
+         "amount": 1,
+         "unitPriceHc": 10,
+         "vatRate": 21,
+         "priceType": "WITHOUT_VAT"
+        }
+       ]
+      },
+      "definitionXMLTransfer": {
+       "shortCut": "_FP+FV",
+       "year": 2026
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "createIssuedInvoice": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "isSuccess": true
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "UNPROCESSED",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "IN_PROCESS",
+        "stateInfo": ""
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportStatus($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    guid\n    state\n    stateInfo\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "guid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74",
+        "state": "ERROR",
+        "stateInfo": "18.12.2026 14:10:02 Import dat (Chyba): podrobnosti – viz výstupní zpráva importu.\r\n18.12.2026 14:10:02 Výsledek importu byl odeslán na S3Api."
+       }
+      }
+     }
+    },
+    {
+     "query": "query ImportReport($importGuid: UUID!) {\n  importStatus(importGuid: $importGuid) {\n    ReportXmlString\n  }\n}",
+     "variables": {
+      "importGuid": "e8e26aca-d4bd-4d48-a3cf-4fa418ee5e74"
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "importStatus": {
+        "ReportXmlString": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<MoneyReport Nationality=\"CZ\"><Status>FatalError</Status><SeznamFaktVyd><FaktVyd><Status>FatalError</Status><Action IdentifyResult=\"NewValue\" ImportMode=\"Append\" DeleteImport=\"0\">Add</Action><Reference><ID keyName=\"Číslo dokladu\"></ID><ID keyName=\"Doklad\">XQFHYB58</ID></Reference><ErrorInfo><ErrorTypeCoded>BusinessError</ErrorTypeCoded><ErrorTypeOther></ErrorTypeOther><ErrorCode>-37120</ErrorCode><ErrorDescription>Uvedli jste neplatnou zkratku účtu nebo pokladny. Vyberte jinou ze seznamu.</ErrorDescription></ErrorInfo><Data><FaktVyd>\r\n\t\t\t\t\t<Doklad>XQFHYB58</Doklad>\r\n\t\t\t\t\t<Popis>MCP rec -37120 tool</Popis>\r\n\t\t\t\t\t<Vystaveno>2026-12-18</Vystaveno>\r\n\t\t\t\t\t<PlnenoDPH>2026-12-18</PlnenoDPH>\r\n\t\t\t\t\t<Splatno>2026-12-31</Splatno>\r\n\t\t\t\t\t<Ucet>MCPNEEX</Ucet>\r\n\t\t\t\t\t<Druh>N</Druh>\r\n\t\t\t\t\t<Celkem>0</Celkem>\r\n\t\t\t\t\t<IstatKodOd xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xsd:int\">0</IstatKodOd>\r\n\t\t\t\t\t<SeznamPolozek>\r\n\t\t\t\t\t\t<Polozka>\r\n\t\t\t\t\t\t\t<Popis>MCP rec hnhčbm</Popis>\r\n\t\t\t\t\t\t\t<PocetMJ>1</PocetMJ>\r\n\t\t\t\t\t\t\t<SazbaDPH>21</SazbaDPH>\r\n\t\t\t\t\t\t\t<Cena>10</Cena>\r\n\t\t\t\t\t\t\t<CenaTyp>0</CenaTyp>\r\n\t\t\t\t\t\t\t<NesklPolozka/>\r\n\t\t\t\t\t\t</Polozka>\r\n\t\t\t\t\t</SeznamPolozek>\r\n\t\t\t\t\t<UpdateHd>true</UpdateHd>\r\n\t\t\t\t</FaktVyd>\r\n\t\t\t</Data></FaktVyd></SeznamFaktVyd></MoneyReport>\r\n"
+       }
+      }
+     }
+    },
+    {
+     "query": "query CreateNumberCheck_issuedInvoices($where: IIssuedInvoiceFilterInput) {\n  issuedInvoices(skip: 0, take: 5, where: $where) {\n    totalCount\n    items {\n      id\n      year\n      documentNumber\n      isDeleted\n    }\n  }\n}",
+     "variables": {
+      "where": {
+       "documentNumber": {
+        "eq": "XQFHYB58"
+       },
+       "year": {
+        "eq": 2775
+       }
+      }
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 0,
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "find",
+   "tool": "list_issued_invoices",
+   "args": {
+    "pageSize": 3,
+    "year": 2026,
+    "documentNumber": "XQFHYB58"
+   },
+   "isError": false,
+   "text": "{\"items\":[],\"totalCount\":0,\"page\":1,\"pageSize\":3,\"totalPages\":1,\"hasNextPage\":false}",
+   "exchanges": [
+    {
+     "query": "query ListIssuedInvoices($skip: Int, $take: Int, $where: IIssuedInvoiceFilterInput, $order: [IIssuedInvoiceSortInput!]) {\n  issuedInvoices(skip: $skip, take: $take, where: $where, order: $order) {\n    totalCount\n    items {\n      id\n      guid\n      documentNumber\n      isDeleted\n      description\n      variableSymbol\n      invoiceType\n      isCreditNote\n      cancel\n      dateOfIssue\n      dateOfMaturity\n      dateOfPayment\n      totalWithVatHc\n      remainingAmountToPayHc\n      isBilled\n      year\n      partnerAddress {\n        identificationNumber\n        businessAddress {\n          name\n        }\n      }\n      currency {\n        code\n      }\n    }\n  }\n}",
+     "variables": {
+      "skip": 0,
+      "take": 3,
+      "where": {
+       "documentNumber": {
+        "eq": "XQFHYB58"
+       },
+       "year": {
+        "eq": 2775
+       }
+      },
+      "order": [
+       {
+        "dateOfIssue": "DESC"
+       },
+       {
+        "id": "ASC"
+       },
+       {
+        "year": "ASC"
+       }
+      ]
+     },
+     "status": 200,
+     "response": {
+      "data": {
+       "issuedInvoices": {
+        "totalCount": 0,
+        "items": []
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
